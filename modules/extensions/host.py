@@ -100,6 +100,8 @@ class Extension:
     outputs: dict[str, str] = field(default_factory=dict)
     # The config keys its settings created
     new_keys: list[str] = field(default_factory=list)
+    # The output folders it created, outermost first
+    new_dirs: list[str] = field(default_factory=list)
 
     @property
     def name(self) -> str:
@@ -141,7 +143,14 @@ class Extension:
         self.status, self.reason = FAILED, reason
 
     def clear(self):
-        """Forget everything register(api) added, the config too."""
+        """
+        Forget everything register(api) added, the config and the empty
+        folders too.
+        """
+        for folder in reversed(self.new_dirs):
+            with contextlib.suppress(OSError):  # it has files: it stays
+                os.rmdir(folder)
+        self.new_dirs.clear()
         if self.new_keys:
             config = _config()
             for key in self.new_keys:

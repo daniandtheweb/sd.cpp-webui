@@ -204,6 +204,29 @@ def test_add_output_declares_a_folder(make_ext, outputs_root):
     assert all(os.path.isdir(folder) for folder in folders)
 
 
+def test_a_failed_register_leaves_no_empty_output_folder(
+    make_ext, outputs_root
+):
+    (outputs_root / 'half' / 'old').mkdir(parents=True)
+    cfg = make_ext({
+        'half.py': (
+            "def register(api):\n"
+            "    api.add_output('old')\n"
+            "    open(api.add_output('used') + 'a.txt', 'w').close()\n"
+            "    api.add_output('fresh')\n"
+            "    raise RuntimeError('boom')\n"),
+        'gone.py': (
+            "def register(api):\n"
+            "    api.add_output('thumbs')\n"
+            "    raise RuntimeError('boom')\n"),
+    })
+    assert load_extensions(cfg) == []
+    # What was there, and what holds a file, stays
+    assert sorted(p.name for p in (outputs_root / 'half').iterdir()) == [
+        'old', 'used']
+    assert not (outputs_root / 'gone').exists()
+
+
 @pytest.mark.parametrize('name, folder', [
     ('../../evil', 'evil'),
     ('Nice Name!', 'nice_name'),

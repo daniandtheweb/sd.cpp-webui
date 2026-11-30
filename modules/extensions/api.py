@@ -434,7 +434,14 @@ class ExtensionAPI:
         Extensions that save nothing don't need this.
         """
         path = self._output_dir(name)
+        # The folders this creates, for a register() that fails later
+        base = os.path.dirname(self._ext.output_dir.rstrip(os.sep))
+        folder, missing = path.rstrip(os.sep), []
+        while folder != base and not os.path.exists(folder):
+            missing.append(folder)
+            folder = os.path.dirname(folder)
         os.makedirs(path, exist_ok=True)
+        self._ext.new_dirs.extend(reversed(missing))
         if gallery:
             self._ext.outputs[path] = label or name or self._ext.name
         return path
