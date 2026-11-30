@@ -76,13 +76,15 @@ class ExtensionAPI:
         _need_callable(render_fn, 'render_fn')
         self._ext.tabs.append((str(title), render_fn))
 
-    def add_ui(self, render_fn: Callable, tabs: tuple[str, ...] | None = None):
+    def add_ui(
+        self, render_fn: Callable, tabs: tuple[str, ...] | str | None = None
+    ):
         """
         Add a section to the 'Extensions' tab inside the generation tabs
-        (all of them unless tabs says which). render_fn(tab) builds the
-        components and returns a dict {name: component} of the values the
-        hooks need, or None. Read them in a hook with
-        api.param(ctx.params, name).
+        (all of them unless tabs says which: one name or several).
+        render_fn(tab) builds the components and returns a dict
+        {name: component} of the values the hooks need, or None. Read
+        them in a hook with api.param(ctx.params, name).
         """
         _need_callable(render_fn, 'render_fn')
         valid = versions.TABS
