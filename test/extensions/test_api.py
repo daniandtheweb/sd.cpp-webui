@@ -355,6 +355,27 @@ def test_a_setting_cannot_be_another_extensions_config_key(make_ext):
     assert "'ext_a_b_c' is already a setting of 'a'" in other.reason
 
 
+def test_a_failed_register_leaves_no_setting_in_the_config(
+    make_ext, config, mocker
+):
+    mocker.patch.object(config, 'save_config')
+    config.data['ext_half_kept'] = 7
+    try:
+        load_extensions(make_ext({'half.py': (
+            "def register(api):\n"
+            "    api.add_setting('kept', 1)\n"
+            "    api.add_setting('fresh', 2)\n"
+            "    raise RuntimeError('boom')\n"
+        )}))
+        assert extensions()[0].status == 'failed'
+        assert 'ext_half_fresh' not in config.data
+        # What the user already had stored is not the extension's to drop
+        assert config.data['ext_half_kept'] == 7
+    finally:
+        config.data.pop('ext_half_kept', None)
+        config.data.pop('ext_half_fresh', None)
+
+
 def test_a_setting_cannot_be_an_app_config_key(make_ext):
     cfg = make_ext({'dir.py': "def register(api): api.add_setting('', 1)\n"})
     load_extensions(cfg)

@@ -260,6 +260,7 @@ class ExtensionAPI:
         if self._ext.key(key) not in config.data:
             config.data[self._ext.key(key)] = default
             config.save_config()
+            self._ext.new_keys.append(self._ext.key(key))
         return setting_value(self._ext, key)
 
     def _check_config_key(self, key: str):
