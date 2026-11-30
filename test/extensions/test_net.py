@@ -222,6 +222,23 @@ def test_an_existing_file_is_never_replaced(dl_api, network):
     assert downloads_log()[0]['status'] == 'failed'
 
 
+@pytest.mark.parametrize('length, total', [
+    ('4', 4), (' 4 ', 4), ('123abc', None), ('-4', None), ('', None),
+])
+def test_a_size_the_server_wrote_wrong_is_an_unknown_size(
+    dl_api, network, length, total
+):
+    api, models = dl_api
+    pages, _ = network
+    pages['https://example.com/f'] = Response(
+        b'data', {'Content-Length': length, 'X': '1'})
+    seen = []
+    api.download('https://example.com/f', 'a.safetensors', 'lora',
+                 progress=lambda done, of: seen.append((done, of)))
+    assert seen == [(4, total)]
+    assert (models / 'a.safetensors').read_bytes() == b'data'
+
+
 def test_failed_and_refused_downloads_are_logged_and_leave_nothing(
     dl_api, network
 ):

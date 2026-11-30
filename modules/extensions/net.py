@@ -230,6 +230,12 @@ def safe_filename(name, model: bool) -> str:
     return name
 
 
+def _content_length(response) -> int | None:
+    """The size the server announced; None when it didn't, or wrote junk."""
+    value = str(response.headers.get('Content-Length') or '').strip()
+    return int(value) if value.isascii() and value.isdigit() else None
+
+
 def download(
     url: str, patterns, folder: str, filename: str, headers=None,
     sha256: str | None = None, progress: Callable | None = None
@@ -251,7 +257,7 @@ def download(
     size = 0
     try:
         with response, open(part, 'wb') as out:
-            total = int(response.headers.get('Content-Length') or 0)
+            total = _content_length(response)
             while True:
                 chunk = response.read(CHUNK)
                 if not chunk:
@@ -260,7 +266,7 @@ def download(
                 digest.update(chunk)
                 size += len(chunk)
                 if progress:
-                    progress(size, total or None)
+                    progress(size, total)
         found = digest.hexdigest()
         if sha256 and found != sha256.lower():
             raise ValueError("the file does not match the expected sha256")
