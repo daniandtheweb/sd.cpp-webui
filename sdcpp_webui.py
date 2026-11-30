@@ -399,7 +399,9 @@ def main():
 
         del os.environ['SDCPP_IS_RESTART']
 
-    parser = argparse.ArgumentParser(description='Process optional arguments')
+    parser = argparse.ArgumentParser(
+        description='Process optional arguments', allow_abbrev=False
+    )
     parser.add_argument(
         '--server',
         action='store_true',

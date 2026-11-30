@@ -255,7 +255,8 @@ def test_a_file_extension_cannot_escape_the_folder(
 
 @pytest.mark.parametrize('argv, given', [
     (['app.py', '--extensions'], True),
-    (['app.py', '--server', '--extens'], True),
+    (['app.py', '--server', '--extensions'], True),
+    (['app.py', '--server', '--extens'], False),
     (['app.py', '--'], False),
     (['--extensions'], False),
 ])
