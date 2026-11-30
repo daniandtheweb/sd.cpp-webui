@@ -445,8 +445,10 @@ class ExtensionAPI:
         """
         The path for the next file of an output folder declared with
         add_output(name), numbered the way the app names its own
-        outputs (1.png, 2.png, ... or 1.txt, 2.txt, ...). Nothing is
-        created: save to it.
+        outputs (1.png, 2.png, ... or 1.txt, 2.txt, ...). The file is
+        not created: save to it. The folder is, when it is missing
+        (removed while the app runs, or never declared: then the Gallery
+        has no button for it).
         """
         from modules.gallery import next_media_name
 
@@ -455,6 +457,7 @@ class ExtensionAPI:
                 f'extension must look like ".png", not {extension!r}'
             )
         folder = self._output_dir(name)
+        os.makedirs(folder, exist_ok=True)
         return os.path.join(folder, next_media_name(folder, extension))
 
 

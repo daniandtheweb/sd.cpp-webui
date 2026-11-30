@@ -1,4 +1,5 @@
 import os
+import shutil
 
 import pytest
 
@@ -229,6 +230,12 @@ def test_next_output_path_numbers_like_the_app(make_ext, outputs_root):
     # a name can't leave the extension's folder here either
     assert api.next_output_path('../../x').startswith(
         str(outputs_root / 'num' / 'x'))
+    # a folder that is missing (never declared, or removed) can be saved to
+    assert (outputs_root / 'num' / 'x').is_dir()
+    shutil.rmtree(outputs_root / 'num')
+    path = api.next_output_path()
+    assert path == str(outputs_root / 'num' / '1.png')
+    open(path, 'w').close()
 
 
 @pytest.mark.parametrize('extension', [
