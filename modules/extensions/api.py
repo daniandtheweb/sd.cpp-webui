@@ -143,8 +143,9 @@ class ExtensionAPI:
         are removed, and so are the command and prompt files that the run
         adds to the history, unless keep is set: then the run stays as a
         normal generation of that tab, in its folder and its history.
-        Raises an error when the generation fails, and stops the
-        extension's work when the user pressed Stop. In CLI mode every
+        Raises an error when the generation fails or made something that
+        isn't an image (a video), and stops the extension's work when the
+        user pressed Stop. In CLI mode every
         call starts sd-cli, which loads the model again.
         """
         steps = self.generate_live(params, tab, keep)
@@ -167,15 +168,25 @@ class ExtensionAPI:
 
         paths = yield from generating(tab, params, keep)
         images = []
-        for path in paths:
-            with Image.open(path) as picture:
-                image = picture.copy()
-            if keep:
-                image.filename = path       # where the app saved it
-            else:
-                with contextlib.suppress(OSError):
-                    os.remove(path)
-            images.append(image)
+        try:
+            for path in paths:
+                try:
+                    with Image.open(path) as picture:
+                        image = picture.copy()
+                except OSError as e:  # a video, a broken or missing file
+                    raise RuntimeError(
+                        f"{os.path.basename(path)}, made by the {tab} tab, "
+                        f"could not be read as an image: {e}"
+                    ) from e
+                if keep:
+                    image.filename = path       # where the app saved it
+                images.append(image)
+        finally:
+            # Also when one can't be read: none of the run's files stay
+            if not keep:
+                for path in paths:
+                    with contextlib.suppress(OSError):
+                        os.remove(path)
         return images
 
     def serve(self, changes: dict):

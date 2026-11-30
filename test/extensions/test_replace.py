@@ -39,6 +39,25 @@ def test_generate_gives_the_files_of_the_final_update(generator):
     assert seen['params'] == {'k': 1}
 
 
+def test_a_file_that_is_not_an_image_leaves_no_file_behind(
+    make_ext, generator, tmp_path
+):
+    load_extensions(make_ext({'g.py': "def register(api): pass\n"}))
+    image, video = tmp_path / '1.png', tmp_path / '2.webm'
+    Image.new('RGB', (8, 8), 'red').save(image)
+    video.write_bytes(b'not an image')
+    api = api_for(extensions()[0])
+
+    generator(update([str(image), str(video)]))
+    with pytest.raises(RuntimeError, match="2.webm.*as an image"):
+        api.generate({}, keep=True)
+    assert image.exists() and video.exists()    # keep: the run stays
+
+    with pytest.raises(RuntimeError, match="2.webm.*as an image"):
+        api.generate({})
+    assert not image.exists() and not video.exists()
+
+
 def test_generate_says_when_it_failed_or_was_stopped(generator):
     generator(update(None, {'value': "Error: no model"}))
     with pytest.raises(RuntimeError, match="no model"):
