@@ -81,14 +81,14 @@ class Out:
     gated:    False: output even when the option's group is off.
     """
     flag: Optional[str] = None
-    path: Union[None, str, tuple[str, ...]] = None
+    path: None | str | tuple[str, ...] = None
     kind: str = 'value'
     scopes: tuple[str, ...] = ()
     when: tuple[str, ...] = ()
     omit: Optional[tuple[Any, ...]] = None
     convert: Optional[str] = None
     fallback: Any = None
-    source: Union[None, str, tuple[str, ...]] = None
+    source: None | str | tuple[str, ...] = None
     relative: bool = False
     gated: bool = True
 
@@ -188,7 +188,7 @@ class Option:
     group: Optional[str] = None
     strip: bool = False
     virtual: bool = False
-    source: Union[None, str, tuple[str, ...]] = None
+    source: None | str | tuple[str, ...] = None
     prefix: str = 'in'
     mapped: Optional[bool] = None
     path_dir: Optional[str] = None
