@@ -342,13 +342,13 @@ def _info(api, model, version) -> str:
     link = (f"https://{site}/models/{model.get('id')}"
             f"?modelVersionId={version.get('id')}")
     lines = [
-        f"<b>{html.escape(str(model.get('name')))}</b> - "
-        f"{html.escape(_version_label(version))}",
+        (f"<b>{html.escape(str(model.get('name')))}</b> - "
+        f"{html.escape(_version_label(version))}"),
         f'{where}',
         f"Trigger words: <code>{html.escape(words)}</code>" if words
         else '',
-        f'<a href="{html.escape(link, quote=True)}" target="_blank" '
-        f'rel="noopener noreferrer">open on {html.escape(site)}</a>',
+        (f'<a href="{html.escape(link, quote=True)}" target="_blank" '
+        f'rel="noopener noreferrer">open on {html.escape(site)}</a>'),
     ]
     return '<div>' + '<br>'.join(line for line in lines if line) + '</div>'
 

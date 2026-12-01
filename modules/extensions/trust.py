@@ -163,9 +163,9 @@ def describe(ext: Extension, digest: str, changed: bool) -> str:
                   for req in meta.requires]
     lines += [
         '',
-        "  It runs as Python code with all your permissions, with no "
+        ("  It runs as Python code with all your permissions, with no "
         "sandbox: it can do more than it declares. Only accept extensions "
-        "you trust.",
+        "you trust."),
         '',
     ]
     return '\n'.join(lines)
