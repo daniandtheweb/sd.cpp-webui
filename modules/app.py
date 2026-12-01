@@ -1,5 +1,4 @@
-#!/usr/bin/env python3
-"""sd.cpp-webui - Main module"""
+"""sd.cpp-webui - application wiring and launch logic."""
 
 import os
 import sys
@@ -400,6 +399,7 @@ def main():
         del os.environ['SDCPP_IS_RESTART']
 
     parser = argparse.ArgumentParser(
+        prog='main.py',
         description='Process optional arguments', allow_abbrev=False
     )
     parser.add_argument(
@@ -446,10 +446,3 @@ def main():
         args.server, args.listen, args.share, args.autostart,
         args.credentials, args.allow_insecure_dir
     )
-
-
-if __name__ == "__main__":
-    try:
-        main()
-    except KeyboardInterrupt:
-        sys.exit(0)

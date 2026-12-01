@@ -87,4 +87,4 @@ if [ $# -eq 0 ]; then
 else
     printf "\nStarting the WebUI with arguments: %s\n\n" "$*"
 fi
-".venv/bin/python" sdcpp_webui.py "$@"
+".venv/bin/python" main.py "$@"

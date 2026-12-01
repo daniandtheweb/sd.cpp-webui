@@ -3,7 +3,7 @@ function Show-Help {
     param([int]$ExitCode = 0)
     Write-Host @"
 
-Usage: .\sdcpp_webui.ps1 [options]
+Usage: .\sdcpp_webui_windows.ps1 [options]
 
 Options:
     -h, --help                                   Show this help message
@@ -148,4 +148,4 @@ if ($pythonArgs.Count -eq 0) {
 else {
     Write-Host "Starting the WebUI with arguments: $($pythonArgs -join ' ')`n"
 }
-& ".\.venv\Scripts\python.exe" .\sdcpp_webui.py $pythonArgs
+& ".\.venv\Scripts\python.exe" .\main.py $pythonArgs
