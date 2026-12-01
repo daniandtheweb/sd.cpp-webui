@@ -24,7 +24,7 @@ class ResolutionManager:
     User presets are stored in a JSON file.
     """
 
-    def __init__(self, resolutions_path: str = None):
+    def __init__(self, resolutions_path: str | None = None):
         self.resolutions_path = os.getenv(
             'SD_WEBUI_RESOLUTIONS_PATH',
             resolutions_path or DEFAULT_RESOLUTIONS_PATH

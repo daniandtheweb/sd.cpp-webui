@@ -91,7 +91,7 @@ config = ConfigManager()
 theme = config.get('def_theme')
 
 
-def create_copy_fn(tab_id: str, fields: list = None) -> callable:
+def create_copy_fn(tab_id: str, fields: list | None = None) -> callable:
     """
     Creates a function that switches to a specific tab
     and passes through its arguments.
