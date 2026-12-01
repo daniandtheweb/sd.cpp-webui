@@ -13,6 +13,7 @@ dependencies = [
 dev = [
     "pytest",
     "pytest-mock",
+    "ruff>=0.17,<0.18",
 ]
 
 [project.urls]
