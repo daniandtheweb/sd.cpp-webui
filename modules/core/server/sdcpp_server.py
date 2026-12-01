@@ -421,7 +421,7 @@ class ApiTaskRunner(CommonRunner):
         Saves the last preview of a stopped job next to where its images
         would go (<name>_stopped.png). Returns its path, None if it can't.
         """
-        base, extension = os.path.splitext(self._target_path(0))
+        base, _ = os.path.splitext(self._target_path(0))
         path, number = f"{base}_stopped.png", 1
         while os.path.exists(path):
             path = f"{base}_stopped_{number}.png"

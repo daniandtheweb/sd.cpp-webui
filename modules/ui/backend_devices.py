@@ -296,13 +296,12 @@ def create_backend_devices_ui():
                 label="Offload to CPU (--offload-to-cpu)",
                 value=config.get('def_offload_to_cpu')
             )
-        (backend_state, backend_selectors,
-         split_selectors) = _create_backend_accordion(
+        backend_state, _, split_selectors = _create_backend_accordion(
             "Backend Configuration (--backend)",
             'def_backend_table', device_choices,
             split_initial=split_initial
         )
-        params_state, params_selectors, _ = _create_backend_accordion(
+        params_state, _, _ = _create_backend_accordion(
             "Parameters Backend (--params-backend)",
             'def_params_backend_table', device_choices,
             params=True

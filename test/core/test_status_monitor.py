@@ -45,7 +45,7 @@ def test_wrapper_calls_get_active_model_name_once(mocker):
         sm.queue_manager, 'is_running', return_value=False
     )
 
-    status, btn, slider, text = sm.server_status_monitor_wrapper(
+    status, btn, _slider, _text = sm.server_status_monitor_wrapper(
         '127.0.0.1', 7860
     )
 
@@ -68,7 +68,7 @@ def test_wrapper_offline_status(mocker):
         sm.queue_manager, 'is_running', return_value=False
     )
 
-    status, btn, slider, text = sm.server_status_monitor_wrapper(
+    status, btn, _slider, _text = sm.server_status_monitor_wrapper(
         '127.0.0.1', 7860
     )
 
@@ -85,7 +85,7 @@ def test_wrapper_crashed_status(mocker):
     mocker.patch.object(server_state, 'last_exit_code', 1, create=True)
     probe = mocker.patch.object(sm, 'get_active_model_name')
 
-    status, btn, slider, text = sm.server_status_monitor_wrapper(
+    status, btn, _slider, _text = sm.server_status_monitor_wrapper(
         '127.0.0.1', 7860
     )
 

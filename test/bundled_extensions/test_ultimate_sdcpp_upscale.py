@@ -446,7 +446,7 @@ def test_the_pipeline_generates_then_upscales_each_image(api, tmp_path):
                         'tile_height': 128, 'seed': 0})
     progress, paths = run(extension.pipeline(
         api, 'txt2img', {'in_pprompt': "a cat"}))
-    tab, params, keep = api.runs[0]
+    tab, _params, keep = api.runs[0]
     assert (tab, keep) == ('txt2img', True)         # the tab's own image
     assert all(run[0] == 'img2img' and not run[2] for run in api.runs[1:])
     assert {run[1]['in_seed'] for run in api.runs[1:]} == {0}

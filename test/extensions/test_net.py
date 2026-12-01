@@ -95,7 +95,7 @@ def test_redirects_are_checked_and_headers_stay_on_the_first_host(network):
         'https://files.cdn.example.net/blob?sig=1')
     pages['https://files.cdn.example.net/blob?sig=1'] = b'{"ok": true}'
     patterns = ['a.example.com', '*.cdn.example.net']
-    response, final = net.open_url(
+    _response, final = net.open_url(
         'https://a.example.com/dl', patterns, {'Authorization': 'Bearer k'})
     assert final == 'https://files.cdn.example.net/blob?sig=1'
     first, second = seen
@@ -164,7 +164,7 @@ def dl_api(make_ext, config, network, monkeypatch, tmp_path):
 
 def test_a_model_lands_in_the_apps_folder_and_is_logged(dl_api, network):
     api, models = dl_api
-    pages, seen = network
+    pages, _seen = network
     data = b'model-bytes' * 1000
     pages['https://example.com/get'] = redirect(
         'https://x.cdn.example.net/f?X-Amz-Signature=SECRET')
@@ -204,7 +204,7 @@ def test_the_path_is_never_given_to_the_extension(dl_api, network):
     ({'filename': 'a.safetensors', 'kind': 'checkpoint'}, ValueError),
 ])
 def test_bad_requests_never_reach_the_network(dl_api, network, kwargs, error):
-    api, models = dl_api
+    api, _models = dl_api
     with pytest.raises(error):
         api.download('https://example.com/a', **kwargs)
     assert network[1] == []

@@ -42,7 +42,7 @@ def test_cli_stop_keeps_the_last_step_saved_and_shown(mocker, tmp_path):
     Image.new('RGB', (8, 8), 'red').save(preview)
     out = str(tmp_path / "7.png")
 
-    command, progress, stats, images = list(
+    _command, _progress, _stats, images = list(
         _stopped_runner(mocker, [out], str(preview)).run())[-1]
     assert images == [str(tmp_path / "7_stopped.png")]
     assert (tmp_path / "7_stopped.png").is_file() and not preview.exists()

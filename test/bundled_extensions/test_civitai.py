@@ -141,10 +141,10 @@ def test_the_next_page_is_followed_only_on_the_same_site():
     first = {'items': [model()], 'metadata': {
         'nextPage': 'https://civitai.com/api/v1/models?cursor=2'}}
     api = FakeApi({'models': first})
-    items, following = client.search(
+    _, following = client.search(
         api, 'civitai.com', 'K', 'x', '', '', False)
     assert following == 'https://civitai.com/api/v1/models?cursor=2'
-    items, end = client.more(api, 'civitai.com', 'K', following)
+    client.more(api, 'civitai.com', 'K', following)
     assert api.asked[-1] == (following, {'Authorization': 'Bearer K'})
     for bad in ('https://evil.org/api/v1/models?x=1',
                 'https://civitai.red/api/v1/models?x=1',
@@ -426,7 +426,7 @@ def test_a_real_download_from_either_site(civitai, monkeypatch, site):
 
 
 def test_a_login_page_instead_of_a_model_is_refused(civitai, monkeypatch):
-    api, models, config = civitai
+    api, models, _config = civitai
     monkeypatch.setattr(net, '_urlopen',
                         lambda request: Page(b'<html>log in</html>'))
     text = extension.download(api, [model()], 0, 0, 0)
@@ -436,7 +436,7 @@ def test_a_login_page_instead_of_a_model_is_refused(civitai, monkeypatch):
 
 
 def test_a_file_from_another_host_is_refused(civitai, monkeypatch):
-    api, models, config = civitai
+    api, _models, _config = civitai
     called = []
     monkeypatch.setattr(net, '_urlopen', lambda r: called.append(r))
     m = model(modelVersions=[version(
@@ -446,7 +446,7 @@ def test_a_file_from_another_host_is_refused(civitai, monkeypatch):
 
 
 def test_an_existing_model_is_never_replaced(civitai, monkeypatch):
-    api, models, config = civitai
+    api, models, _config = civitai
     models.mkdir(parents=True)
     (models / 'cool.safetensors').write_bytes(b'mine')
     monkeypatch.setattr(net, '_urlopen', lambda r: Page(b'weights'))
@@ -455,7 +455,7 @@ def test_an_existing_model_is_never_replaced(civitai, monkeypatch):
 
 
 def test_the_key_is_a_secret_setting_with_a_password_field(civitai, config):
-    api, _, _ = civitai
+    _api, _, _ = civitai
     (ext,) = extensions()
     assert ext.settings['api_key'].secret
     assert ext.settings['site'].choices == ('civitai.com', 'civitai.red')
@@ -469,7 +469,7 @@ def test_the_key_is_a_secret_setting_with_a_password_field(civitai, config):
 
 def _save_secret(api, config, typed, clear=False):
     """Press Save in the settings of the extension with these values."""
-    (ext,) = extensions()
+    (_ext,) = extensions()
     with gr.Blocks() as demo, gr.Tabs():
         render_extensions_info()
     save = next(f for f in demo.fns.values()
@@ -529,7 +529,7 @@ def test_next_and_previous_page_replace_the_grid():
     assert _names(first[3]) == ['A1', 'A2']
 
     out = extension.turn(api, first[1], 1)                  # next: fetched
-    models, book, picked, grid, *_ = out
+    models, book, _picked, grid, *_ = out
     assert _names(grid) == ['B1'] and book['page'] == 1
     assert [m['name'] for m in models] == ['B1']
     assert 'Page 2: 1 result' in out[-4]
@@ -554,7 +554,7 @@ def test_next_and_previous_page_replace_the_grid():
     True,
 ])
 def test_a_wrong_click_changes_nothing(bad):
-    index, grid, versions, files, info, previews = extension.pick(
+    index, _grid, _versions, _files, info, previews = extension.pick(
         FakeApi(), [model()], bad)
     assert index is None and info == '' and previews['value'] == []
 
@@ -617,8 +617,8 @@ def test_search_by_text_shows_the_grid_and_waits_for_a_click():
     page = {'items': [model(), model(name='Other')],
             'metadata': {'nextPage': 'https://civitai.com/api/v1/models?c=2'}}
     api = FakeApi({'models': page})
-    (models, book, picked, grid, versions, files, info, previews, status,
-     previous, label, following) = extension.search(
+    (_models, book, picked, grid, versions, _files, info, previews, _status,
+     previous, _label, following) = extension.search(
         api, 'cool', 'All types', 'Newest', ['Anima'])
     assert picked is None and 'civ-picked' not in grid
     assert _names(grid) == ['Cool', 'Other']
@@ -681,7 +681,7 @@ def test_every_handler_returns_what_its_outputs_expect():
 
 
 def test_the_tab_builds_and_has_its_hosts_listed(civitai):
-    demo, blocks = _tab(civitai[0])
+    _demo, blocks = _tab(civitai[0])
     labels = {getattr(b, 'label', None) for b in blocks}
     assert {'Search or paste a link', 'Type', 'Base model', 'Sort',
             'Version', 'File', 'Previews'} <= labels
@@ -830,7 +830,7 @@ def test_a_failed_request_is_a_message_and_is_tried_again_later():
 
     real = api.fetch_json
     api.fetch_json = fail
-    prompt, negative, table, metas = extension.show_details(
+    _prompt, _negative, table, metas = extension.show_details(
         api, models, 0, 0, {}, 0)
     assert 'too many requests' in table and metas == {}
     api.fetch_json = real
@@ -853,7 +853,7 @@ def test_the_details_follow_the_picture_that_nsfw_hides():
 # ---------------------------------------------------------- safe by default
 
 def test_nsfw_is_off_until_the_user_turns_it_on(civitai):
-    api, _, config = civitai
+    api, _, _config = civitai
     (ext,) = extensions()
     assert ext.settings['show_nsfw'].default is False
     assert api.get_setting('show_nsfw') is False

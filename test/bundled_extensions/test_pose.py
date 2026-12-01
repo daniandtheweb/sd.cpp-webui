@@ -269,7 +269,7 @@ def test_make_pose_problems_are_messages_not_crashes(
 def test_several_people_are_drawn_on_the_same_image(
     pose_ext, fake_mediapipe, config, monkeypatch
 ):
-    api, folder = pose_ext
+    api, _folder = pose_ext
     left = [landmark(x / 2, y, 1.0) for x, y in
             [(i / 100, i / 50) for i in range(33)]]
     fake_mediapipe.people = [body(), left]
@@ -284,7 +284,7 @@ def test_several_people_are_drawn_on_the_same_image(
 def test_a_person_with_too_few_points_is_left_out(
     pose_ext, fake_mediapipe, config, monkeypatch
 ):
-    api, folder = pose_ext
+    api, _folder = pose_ext
     fake_mediapipe.people = [body(), body(visible={0})]
     _, status = extension.make_pose(
         api, _photo(), 0.5, extension.BLACK, 2)
@@ -318,7 +318,7 @@ def _download_button(api):
 def test_the_tab_starts_from_the_setting_and_sends_its_value(
     pose_ext, config, monkeypatch
 ):
-    api, folder = pose_ext
+    api, _folder = pose_ext
     monkeypatch.setitem(config.data, 'ext_pose_max_people', 3)
     with gr.Blocks() as demo:
         extension.render_tab(api)
@@ -334,7 +334,7 @@ def test_the_tab_starts_from_the_setting_and_sends_its_value(
 def test_the_gallery_action_uses_the_setting(
     pose_ext, fake_mediapipe, config, monkeypatch, tmp_path
 ):
-    api, folder = pose_ext
+    api, _folder = pose_ext
     monkeypatch.setitem(config.data, 'ext_pose_max_people', 4)
     path = tmp_path / 'photo.png'
     _photo().save(path)

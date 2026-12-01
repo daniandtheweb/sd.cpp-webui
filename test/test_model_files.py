@@ -39,7 +39,7 @@ def test_rename_keeps_the_extension_and_the_subfolder(folder):
 
 @pytest.mark.parametrize('new', ['', '../x', '.hidden'])
 def test_rename_refuses_names_that_are_not_plain(folder, new):
-    message, renamed = model_files.rename_model(
+    _message, renamed = model_files.rename_model(
         'Checkpoint', 'a.safetensors', new)
     assert renamed is None and (folder / 'a.safetensors').is_file()
 

@@ -60,7 +60,7 @@ def test_stream_dropped_while_hidden_is_restored():
 
     # The page becomes visible again: the resync stream sends the end state
     snapshots = list(gen_stream.stream("session"))
-    command, progress, stats, images, _ = _shown(snapshots)
+    _command, progress, stats, images, _ = _shown(snapshots)
     assert progress['visible'] is False
     assert stats['visible'] is True
     assert stats['value'] == "Total: 1.00s"
