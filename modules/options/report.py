@@ -30,7 +30,7 @@ from modules.options.spec import (
 SERVER_KINDS = set(GEN_KINDS)
 
 
-def cli_kinds(option: Option) -> List[str]:
+def cli_kinds(option: Option) -> list[str]:
     """The sd-cli runner kinds the option is output for."""
     kinds = set()
     for out in option.cli:
@@ -38,12 +38,12 @@ def cli_kinds(option: Option) -> List[str]:
     return sorted(kinds)
 
 
-def launch_flags(option: Option) -> List[str]:
+def launch_flags(option: Option) -> list[str]:
     """The sd-server startup flags of the option."""
     return sorted({out.flag for out in option.launch})
 
 
-def payload_fields(option: Option) -> List[str]:
+def payload_fields(option: Option) -> list[str]:
     """
     The request fields of the option, those it sets as the toggle of a
     group (the marker, the off state) included.
@@ -59,7 +59,7 @@ def payload_fields(option: Option) -> List[str]:
     return sorted(set(fields))
 
 
-def _condition_names(option: Option) -> List[str]:
+def _condition_names(option: Option) -> list[str]:
     """Names of the settings the conditions of an option look at."""
     conditions = list(option.when)
     for out in (*option.cli, *option.launch, *option.payload):
@@ -76,9 +76,9 @@ def _condition_names(option: Option) -> List[str]:
     return names
 
 
-def gates() -> Dict[str, List[str]]:
+def gates() -> dict[str, list[str]]:
     """Option name -> the options its value switches on or off."""
-    gated: Dict[str, List[str]] = {}
+    gated: dict[str, list[str]] = {}
     for option in registry.OPTIONS:
         for name in set(_condition_names(option)):
             if name != option.name:
@@ -126,7 +126,7 @@ def server_kinds(option: Option) -> set:
     return kinds & SERVER_KINDS
 
 
-def uncovered_kinds(option: Option) -> List[str]:
+def uncovered_kinds(option: Option) -> list[str]:
     """The kinds the CLI gets the option for and the server doesn't."""
     missing = (set(cli_kinds(option)) & SERVER_KINDS) - server_kinds(option)
     return sorted(missing)
@@ -225,7 +225,7 @@ def report() -> str:
     return '\n'.join(out)
 
 
-def main(argv: List[str]) -> int:
+def main(argv: list[str]) -> int:
     if not argv:
         print(report())
         return 0

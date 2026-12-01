@@ -11,7 +11,7 @@ def get_path(directory, filename):
     return os.path.join(directory, filename) if filename else None
 
 
-def load_json(file_path: str) -> Dict[str, Any]:
+def load_json(file_path: str) -> dict[str, Any]:
     """Safely loads a JSON file."""
     if not os.path.isfile(file_path):
         return {}
@@ -23,7 +23,7 @@ def load_json(file_path: str) -> Dict[str, Any]:
         return {}
 
 
-def save_json(file_path: str, data: Dict[str, Any]):
+def save_json(file_path: str, data: dict[str, Any]):
     """Saves data to a JSON file."""
     try:
         with open(file_path, 'w', encoding='utf-8') as f:

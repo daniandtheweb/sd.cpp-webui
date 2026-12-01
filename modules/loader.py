@@ -33,7 +33,7 @@ MODEL_DIR_MAP = {
 }
 
 
-def get_models(models_folder: str, extensions=SUPPORTED_EXTENSIONS) -> List[str]:
+def get_models(models_folder: str, extensions=SUPPORTED_EXTENSIONS) -> list[str]:
     """
     Lists all supported models in a folder.
 
@@ -81,7 +81,7 @@ def reload_models(models_folder: str, extensions=SUPPORTED_EXTENSIONS) -> gr.Dro
     return gr.update(choices=get_models(models_folder, extensions))
 
 
-def get_loras() -> List[str]:
+def get_loras() -> list[str]:
     """
     Lists all the available LoRAs.
 

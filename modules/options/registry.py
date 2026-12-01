@@ -101,7 +101,7 @@ REL_TILE_SIZE = ('vae_tiling_params.rel_size_w',
                  'vae_tiling_params.rel_size_h')
 
 # Sections with an on/off toggle: their options say group='<name>'
-GROUPS: Dict[str, Group] = {g.name: g for g in (
+GROUPS: dict[str, Group] = {g.name: g for g in (
     Group('slg', toggle='slg_bool'),
     Group('hires', toggle='hires_bool', requires_key=True,
           marker='hires.enabled'),
@@ -114,7 +114,7 @@ GROUPS: Dict[str, Group] = {g.name: g for g in (
 )}
 
 
-def _backend_rows() -> List[List[str]]:
+def _backend_rows() -> list[list[str]]:
     """Default rows of the backend tables (a fresh list for each)."""
     return [[name, 'default'] for name in (
         '*', 'diffusion', 'te', 'clip_vision', 'vae', 'controlnet',
@@ -872,27 +872,27 @@ def _check_unique():
 _check_unique()
 
 
-def config_defaults() -> Dict[str, Any]:
+def config_defaults() -> dict[str, Any]:
     """'def_<name>' -> default, merged into DEFAULT_SETTINGS."""
     return {o.config_key: o.default for o in OPTIONS
             if o.default is not NO_DEFAULT and not o.virtual}
 
 
-def config_key_map() -> Dict[str, str]:
+def config_key_map() -> dict[str, str]:
     """'in_<name>' -> 'def_<name>', used by the Settings tab."""
     return {o.ui_key: o.config_key for o in OPTIONS if o.mapped}
 
 
-def path_mappings() -> Dict[str, List[str]]:
+def path_mappings() -> dict[str, list[str]]:
     """Config folder key -> the UI keys of the models inside it."""
-    mappings: Dict[str, List[str]] = {}
+    mappings: dict[str, list[str]] = {}
     for o in OPTIONS:
         if o.path_dir:
             mappings.setdefault(o.path_dir, []).append(o.ui_key)
     return mappings
 
 
-def default_model_folders() -> Dict[str, str]:
+def default_model_folders() -> dict[str, str]:
     """
     Config key of a default model -> the folder its file is in, used by the
     config to check the file still exists.

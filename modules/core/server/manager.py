@@ -22,7 +22,7 @@ class ServerRunner(CommonRunner):
 
     kind = 'server'
 
-    def __init__(self, params: Dict[str, Any]):
+    def __init__(self, params: dict[str, Any]):
         super().__init__(params)
         # The video tab starts the server with its own models
         if 'in_video_mode' in params:

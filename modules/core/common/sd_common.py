@@ -82,7 +82,7 @@ class CommonRunner():
     Common class containing shared logic for CLI and server runners.
     """
 
-    def __init__(self, params: Dict[str, Any]):
+    def __init__(self, params: dict[str, Any]):
         self.params = params
         self.env_vars = extract_env_vars(self.params)
         self.command = []
@@ -209,8 +209,8 @@ class CommonRunner():
         np_text = str(self._get_param('in_nprompt', "")).strip()
         return bool(LORA_TAG_PATTERN.search(f"{pp_text} {np_text}"))
 
-    def _context(self, values: Optional[Dict[str, Any]] = None,
-                 flags: Optional[Dict[str, bool]] = None) -> emit.Context:
+    def _context(self, values: Optional[dict[str, Any]] = None,
+                 flags: Optional[dict[str, bool]] = None) -> emit.Context:
         """
         What the option registry needs to build this run's command:
         the values/conditions the runner computes (output path, ...) go

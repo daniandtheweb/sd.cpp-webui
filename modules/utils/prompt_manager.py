@@ -28,7 +28,7 @@ class PromptManager:
         """Saves the current prompts dictionary to disk."""
         save_json(self.prompts_path, self.prompts)
 
-    def get_prompts(self) -> List[str]:
+    def get_prompts(self) -> list[str]:
         """Returns a list of saved prompts."""
         return sorted(list(self.prompts.keys()))
 
@@ -49,7 +49,7 @@ class PromptManager:
             return True
         return False
 
-    def get_prompt(self, name: str) -> Tuple[str, str]:
+    def get_prompt(self, name: str) -> tuple[str, str]:
         """Retrieves a specific prompt as two generate strings for Gradio."""
         prompt = self.prompts.get(name, {'positive': '', 'negative': ''})
         return prompt['positive'], prompt['negative']

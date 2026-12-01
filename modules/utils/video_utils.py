@@ -5,7 +5,7 @@ import os
 from typing import Tuple, Optional
 
 
-def get_avi_resolution(filepath: str) -> Tuple[Optional[int], Optional[int]]:
+def get_avi_resolution(filepath: str) -> tuple[Optional[int], Optional[int]]:
     """
     Reads the width and height of an AVI file purely in native Python
     by searching the binary header for the 'avih' chunk.

@@ -8,7 +8,7 @@ from PIL import Image, PngImagePlugin
 
 
 def build_a1111_metadata(
-    params: Dict[str, Any], seed: int, default_vae: str = 'unknown'
+    params: dict[str, Any], seed: int, default_vae: str = 'unknown'
 ) -> str:
     """
     Constructs an A1111-formatted metadata string.
@@ -114,7 +114,7 @@ def parse_jpg_metadata(img_path: str) -> Optional[str]:
     return "JPG: No EXIF data found."
 
 
-def parse_comfyui_workflow(text_data: str) -> Optional[Dict[str, Any]]:
+def parse_comfyui_workflow(text_data: str) -> Optional[dict[str, Any]]:
     """
     Parses a ComfyUI JSON workflow using match-case
     and a data-driven approach.
@@ -204,7 +204,7 @@ def find_sdcpp_generation(text_data: str) -> Optional[tuple]:
         end = idx
 
 
-def parse_sdcpp_generation(text_data: str) -> Optional[Dict[str, Any]]:
+def parse_sdcpp_generation(text_data: str) -> Optional[dict[str, Any]]:
     """
     Parses the sd.cpp record. Unlike the infotext, it uses the raw
     sampler and scheduler names, like the WebUI dropdowns.
@@ -235,7 +235,7 @@ def parse_sdcpp_generation(text_data: str) -> Optional[Dict[str, Any]]:
     return params
 
 
-def parse_a1111_text(text_data: str) -> Dict[str, Any]:
+def parse_a1111_text(text_data: str) -> dict[str, Any]:
     """
     Parses A1111-style text metadata, now separating sampler and scheduler
     based on the first space.
@@ -286,7 +286,7 @@ def parse_a1111_text(text_data: str) -> Dict[str, Any]:
     return params
 
 
-def extract_params_from_text(text_data: str) -> Dict[str, Any]:
+def extract_params_from_text(text_data: str) -> dict[str, Any]:
     """
     Extracts generation parameters by dispatching to the correct parser.
     """

@@ -40,7 +40,7 @@ class PresetManager:
         """Saves only the user presets dictionary to disk."""
         save_json(self.user_presets_path, self.user_presets)
 
-    def get_presets(self) -> List[str]:
+    def get_presets(self) -> list[str]:
         """Returns a sorted list of all preset names (defaults + user)."""
         all_keys = set(self.default_presets.keys()).union(set(self.user_presets.keys()))
         return sorted(list(all_keys))
@@ -70,7 +70,7 @@ class PresetManager:
             del self.user_presets[name]
             self.save_presets()
 
-    def get_preset(self, name: str) -> Optional[Dict[str, Any]]:
+    def get_preset(self, name: str) -> Optional[dict[str, Any]]:
         """Retrieves a preset, checking defaults first, then user presets."""
         if name in self.default_presets:
             return self.default_presets.get(name)

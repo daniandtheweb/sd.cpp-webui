@@ -23,7 +23,7 @@ from modules.shared_instance import (
 class CommandRunner(CommonRunner):
     """Builds and runs stable-diffusion.cpp commands and yields UI updates."""
 
-    def __init__(self, mode: str, params: Dict[str, Any]):
+    def __init__(self, mode: str, params: dict[str, Any]):
         super().__init__(params)
         self.mode = mode
         self.command = [SD_CLI, '-M', self.mode]
@@ -97,7 +97,7 @@ class CommandRunner(CommonRunner):
                         and int(float(batch_count)) > 1)
         return multi_output or has_output_index_spec(self.output_path)
 
-    def _run_values(self) -> Dict[str, Any]:
+    def _run_values(self) -> dict[str, Any]:
         """The values the registry can't know (see Option.source 'ctx:')."""
         return {'output_path': self.output_path}
 
@@ -258,7 +258,7 @@ class CommandRunner(CommonRunner):
 class ImageGenerationRunner(CommandRunner):
     """A common base for txt2img, img2img, and imgedit runners."""
 
-    def _run_values(self) -> Dict[str, Any]:
+    def _run_values(self) -> dict[str, Any]:
         values = super()._run_values()
         values.update(
             prompt_file=self._prompt_paths[0],
@@ -316,7 +316,7 @@ class Img2ImgRunner(ImageGenerationRunner):
             return None
         return mask_path
 
-    def _run_values(self) -> Dict[str, Any]:
+    def _run_values(self) -> dict[str, Any]:
         values = super()._run_values()
         values['mask_path'] = self._save_mask()
         return values
@@ -343,7 +343,7 @@ class Any2VideoRunner(CommandRunner):
 
     kind = 'video'
 
-    def _run_values(self) -> Dict[str, Any]:
+    def _run_values(self) -> dict[str, Any]:
         values = super()._run_values()
         values.update(
             prompt_file=self._prompt_paths[0],

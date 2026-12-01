@@ -194,7 +194,7 @@ class ApiTaskRunner(CommonRunner):
 
     _lora_lookup_cache = {}
 
-    def __init__(self, params: Dict[str, Any]):
+    def __init__(self, params: dict[str, Any]):
         super().__init__(params)
         # The server may have been started from another tab
         if server_state.running and server_state.ip:
@@ -283,7 +283,7 @@ class ApiTaskRunner(CommonRunner):
             return None
         return encode_image(img.convert('RGB'))
 
-    def _input_images(self) -> Dict[str, Any]:
+    def _input_images(self) -> dict[str, Any]:
         """
         The input images of the request (init_image, mask_image,
         ref_images). To be implemented by subclasses.
@@ -628,7 +628,7 @@ class Img2ImgApiRunner(ApiTaskRunner):
     dir_key = "img2img_dir"
     subctrl_id = 1
 
-    def _input_images(self) -> Dict[str, Any]:
+    def _input_images(self) -> dict[str, Any]:
         values = {}
         init_img = image_to_pil(
             self._get_param('in_img_inp')
@@ -654,7 +654,7 @@ class ImgEditApiRunner(ApiTaskRunner):
     dir_key = "imgedit_dir"
     subctrl_id = 2
 
-    def _input_images(self) -> Dict[str, Any]:
+    def _input_images(self) -> dict[str, Any]:
         ref_imgs = self._get_param('in_ref_img')
         if ref_imgs is None:
             ref_imgs = self._get_param('in_img_inp')
@@ -711,7 +711,7 @@ class VideoApiRunner(ApiTaskRunner):
         with open(str(path), 'rb') as f:
             return [base64.b64encode(f.read()).decode('utf-8')]
 
-    def _input_images(self) -> Dict[str, Any]:
+    def _input_images(self) -> dict[str, Any]:
         values = {}
         init = (self._get_param('in_img_inp')
                 or self._get_param('in_first_frame_inp'))

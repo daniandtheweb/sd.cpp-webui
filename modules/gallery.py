@@ -59,7 +59,7 @@ class GalleryManager:
         self.sort_order: str = config.get('def_gallery_sorting', 'Date (Oldest First)')
 
         # Files shown by the last reload, selections refer to these
-        self.files: List[str] = []
+        self.files: list[str] = []
 
         self.selected_media_index_on_page: Optional[int] = None
         self.selected_media_global_index: Optional[int] = None
@@ -82,7 +82,7 @@ class GalleryManager:
             return config.get_or_create_dir(MEDIA_DIRS[self.ctrl])
         return config.get_or_create_dir(MEDIA_DIRS[0])
 
-    def _get_sorted_files(self) -> List[str]:
+    def _get_sorted_files(self) -> list[str]:
         """
         Gets all image files from the current directory,
         sorted by creation time.
@@ -115,7 +115,7 @@ class GalleryManager:
     def reload_gallery(
         self, page_num: int = 1, ctrl_inp: Optional[int] = None,
         sort_inp: Optional[str] = None, selected_index: Optional[int] = None
-    ) -> Tuple[gr.update, int]:
+    ) -> tuple[gr.update, int]:
         """Reloads the gallery block to a specific page."""
 
         if sort_inp is not None:
@@ -172,7 +172,7 @@ class GalleryManager:
 
     def _navigate_page(
         self, direction: int
-    ) -> Tuple[gr.update, int]:
+    ) -> tuple[gr.update, int]:
         """Helper for next/prev/last page navigation."""
         total_pages = self._total_pages(len(self._get_sorted_files()))
 
@@ -205,7 +205,7 @@ class GalleryManager:
         """Moves to the last gallery page."""
         return self._navigate_page(0)
 
-    def _read_media_info(self) -> Tuple[Any, ...]:
+    def _read_media_info(self) -> tuple[Any, ...]:
         """Reads and parses generation data from the current media."""
         raw_text = None
         width = None
@@ -241,7 +241,7 @@ class GalleryManager:
             self.current_media_path, raw_text or "", btn_update
         )
 
-    def get_media_info(self, sel_data: gr.SelectData) -> Tuple[Any, ...]:
+    def get_media_info(self, sel_data: gr.SelectData) -> tuple[Any, ...]:
         """Reads and parses generation data from a selected media."""
         if sel_data is None:
             # Return empty values if no image is selected
@@ -268,7 +268,7 @@ class GalleryManager:
 
         return self._read_media_info()
 
-    def convert_to_mp4(self) -> Tuple[gr.update, int]:
+    def convert_to_mp4(self) -> tuple[gr.update, int]:
         """Converts the currently selected .avi file to an .mp4 file."""
         if not self.current_media_path or not self.current_media_path.lower().endswith('.avi'):
             return self.reload_gallery(page_num=self.page_num)
@@ -290,7 +290,7 @@ class GalleryManager:
         # Reload the gallery to surface the new MP4 file
         return self.reload_gallery(page_num=self.page_num)
 
-    def delete_media(self) -> Tuple[Any, ...]:
+    def delete_media(self) -> tuple[Any, ...]:
         """
         Deletes the currently selected media. It then selects the previous
         media, or the next if the first was deleted. If the gallery becomes

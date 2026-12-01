@@ -43,7 +43,7 @@ class ResolutionManager:
         """Saves the current user resolutions dictionary to disk."""
         save_json(self.resolutions_path, self.resolutions)
 
-    def get_resolutions(self) -> List[str]:
+    def get_resolutions(self) -> list[str]:
         """Returns built-in and user preset names."""
         return sorted(list(BUILTIN_RESOLUTIONS.keys()) + list(self.resolutions.keys()))
 
@@ -85,7 +85,7 @@ class ResolutionManager:
         self.save_resolutions()
         return True
 
-    def get_resolution(self, name: str) -> Tuple[int, int] | None:
+    def get_resolution(self, name: str) -> tuple[int, int] | None:
         """Retrieves a specific resolution as a (width, height) tuple."""
         if not name:
             return None

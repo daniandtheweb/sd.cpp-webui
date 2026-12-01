@@ -46,11 +46,11 @@ class Context:
     flags:   conditions the runner computes (@<name> conditions).
     """
 
-    def __init__(self, params: Dict[str, Any], kind: str,
+    def __init__(self, params: dict[str, Any], kind: str,
                  rel: Callable[[Any], Any] = lambda p: p,
                  cfg: Callable[[str], Any] = lambda key: None,
-                 values: Optional[Dict[str, Any]] = None,
-                 flags: Optional[Dict[str, bool]] = None):
+                 values: Optional[dict[str, Any]] = None,
+                 flags: Optional[dict[str, bool]] = None):
         self.params = params
         self.kind = kind
         self.rel = rel
@@ -162,8 +162,8 @@ def _active(option: Option, out: Out, ctx: Context, target: str) -> bool:
     return all(check(c, ctx) for c in option.when + out.when)
 
 
-def _command(target: str, ctx: Context) -> List[str]:
-    tokens: List[str] = []
+def _command(target: str, ctx: Context) -> list[str]:
+    tokens: list[str] = []
     for option in registry.OPTIONS:
         for out in getattr(option, target):
             if not out.flag or not _active(option, out, ctx, target):
@@ -182,12 +182,12 @@ def _command(target: str, ctx: Context) -> List[str]:
     return tokens
 
 
-def cli(ctx: Context) -> List[str]:
+def cli(ctx: Context) -> list[str]:
     """Tokens of the sd-cli command (after the executable and -M mode)."""
     return _command('cli', ctx)
 
 
-def cli_value(name: str, tokens: List[str]) -> Optional[str]:
+def cli_value(name: str, tokens: list[str]) -> Optional[str]:
     """The value of an option in the tokens of a command, None if absent."""
     option = next(o for o in registry.OPTIONS if o.name == name)
     for out in option.cli:
@@ -196,12 +196,12 @@ def cli_value(name: str, tokens: List[str]) -> Optional[str]:
     return None
 
 
-def launch(ctx: Context) -> List[str]:
+def launch(ctx: Context) -> list[str]:
     """Tokens of the sd-server startup command."""
     return _command('launch', ctx)
 
 
-def _set(payload: Dict[str, Any], path: str, value: Any):
+def _set(payload: dict[str, Any], path: str, value: Any):
     *parents, leaf = path.split('.')
     target = payload
     for key in parents:
@@ -209,7 +209,7 @@ def _set(payload: Dict[str, Any], path: str, value: Any):
     target[leaf] = value
 
 
-def _set_fields(ctx: Context, result: Dict[str, Any]):
+def _set_fields(ctx: Context, result: dict[str, Any]):
     """The payload fields of the options."""
     for option in registry.OPTIONS:
         for out in option.payload:
@@ -227,7 +227,7 @@ def _set_fields(ctx: Context, result: Dict[str, Any]):
                 _set(result, path, value)
 
 
-def _set_group_states(ctx: Context, result: Dict[str, Any]):
+def _set_group_states(ctx: Context, result: dict[str, Any]):
     """What each group says about its toggle: the marker, the off fields."""
     for group in registry.GROUPS.values():
         kinds = expand_scopes(group.scopes or DEFAULT_SCOPES['payload'])
@@ -243,8 +243,8 @@ def _set_group_states(ctx: Context, result: Dict[str, Any]):
                 _set(result, path, value)
 
 
-def payload(ctx: Context, base: Optional[Dict[str, Any]] = None
-            ) -> Dict[str, Any]:
+def payload(ctx: Context, base: Optional[dict[str, Any]] = None
+            ) -> dict[str, Any]:
     """Sets the registered fields in a request payload (and returns it)."""
     result = base if base is not None else {}
     _set_fields(ctx, result)

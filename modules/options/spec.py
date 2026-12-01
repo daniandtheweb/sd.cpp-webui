@@ -41,7 +41,7 @@ DEFAULT_SCOPES = {
 }
 
 
-def expand_scopes(scopes: Tuple[str, ...]) -> frozenset:
+def expand_scopes(scopes: tuple[str, ...]) -> frozenset:
     """Replaces the aliases ('image', 'gen', 'all') by the runner kinds."""
     kinds = set()
     for name in scopes:
@@ -81,14 +81,14 @@ class Out:
     gated:    False: output even when the option's group is off.
     """
     flag: Optional[str] = None
-    path: Union[None, str, Tuple[str, ...]] = None
+    path: Union[None, str, tuple[str, ...]] = None
     kind: str = 'value'
-    scopes: Tuple[str, ...] = ()
-    when: Tuple[str, ...] = ()
-    omit: Optional[Tuple[Any, ...]] = None
+    scopes: tuple[str, ...] = ()
+    when: tuple[str, ...] = ()
+    omit: Optional[tuple[Any, ...]] = None
     convert: Optional[str] = None
     fallback: Any = None
-    source: Union[None, str, Tuple[str, ...]] = None
+    source: Union[None, str, tuple[str, ...]] = None
     relative: bool = False
     gated: bool = True
 
@@ -115,11 +115,11 @@ class Group:
     toggle: str
     requires_key: bool = False
     marker: Optional[str] = None
-    off: Dict[str, Any] = field(default_factory=dict)
-    scopes: Tuple[str, ...] = ()
+    off: dict[str, Any] = field(default_factory=dict)
+    scopes: tuple[str, ...] = ()
 
 
-def _outs(value, target: str) -> Tuple[Out, ...]:
+def _outs(value, target: str) -> tuple[Out, ...]:
     """Normalizes cli=/launch=/payload= to a tuple of Out."""
     if not value:
         return ()
@@ -183,12 +183,12 @@ class Option:
     cli: Any = ()
     launch: Any = ()
     payload: Any = ()
-    omit: Tuple[Any, ...] = (None, '')
-    when: Tuple[str, ...] = ()
+    omit: tuple[Any, ...] = (None, '')
+    when: tuple[str, ...] = ()
     group: Optional[str] = None
     strip: bool = False
     virtual: bool = False
-    source: Union[None, str, Tuple[str, ...]] = None
+    source: Union[None, str, tuple[str, ...]] = None
     prefix: str = 'in'
     mapped: Optional[bool] = None
     path_dir: Optional[str] = None
