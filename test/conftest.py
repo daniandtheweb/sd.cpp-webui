@@ -18,9 +18,9 @@ for _sub in ("txt2img", "img2img"):
 os.environ['SD_WEBUI_CONFIG_PATH'] = str(_TEST_ROOT / "config.json")
 os.environ['SD_WEBUI_PROMPTS_PATH'] = str(_TEST_ROOT / "prompts.json")
 
-import pytest  # noqa: E402
+import pytest
 
-from modules.settings import ConfigManager  # noqa: E402
+from modules.settings import ConfigManager
 
 # Seed the config file with the isolated output dirs so that however and
 # whenever the shared singleton is constructed, it loads these values.

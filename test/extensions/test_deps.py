@@ -8,7 +8,7 @@ from modules.extensions.host import extensions
 from modules.extensions.loader import load_extensions
 
 
-YES = lambda reqs: True  # noqa: E731
+YES = lambda reqs: True
 
 
 def req(text):

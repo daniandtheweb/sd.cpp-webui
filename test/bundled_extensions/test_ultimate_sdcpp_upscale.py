@@ -7,10 +7,10 @@ from PIL import Image, ImageChops
 # Not a built-in extension (it is not in git): without it, nothing to test
 pytest.importorskip('extensions.ultimate_sdcpp_upscale')
 
-from extensions.ultimate_sdcpp_upscale import extension, settings, tiles  # noqa: E402
-from modules.extensions.host import (  # noqa: E402
+from extensions.ultimate_sdcpp_upscale import extension, settings, tiles
+from modules.extensions.host import (
     GenerationStopped, Progress)
-from modules.ui.progress import progress_update  # noqa: E402
+from modules.ui.progress import progress_update
 
 
 def run(generator):

@@ -89,7 +89,7 @@ def test_converter_argument(monkeypatch):
 def test_relative_paths(monkeypatch):
     use(monkeypatch, Option('m', cli=Out('--model', relative=True)),
         Option('imgs', cli=Out('--ref-image', kind='repeat', relative=True)))
-    rel = lambda p: f"rel/{p}"  # noqa: E731
+    rel = lambda p: f"rel/{p}"
     assert emit.cli(ctx({'in_m': 'a.gguf'}, rel=rel)) == [
         '--model', 'rel/a.gguf']
     assert emit.cli(ctx({'in_imgs': ['a', 'b']}, rel=rel)) == [
