@@ -5,11 +5,11 @@ process() as a function, so this part works without sd.cpp.
 """
 
 import inspect
+import itertools
 import math
 from typing import NamedTuple
 
 from PIL import Image, ImageDraw, ImageFilter
-import itertools
 
 # The multiple a side must be: sd.cpp stretches anything else to the next
 # multiple of 64 (and generates that), so it is also the smallest side
