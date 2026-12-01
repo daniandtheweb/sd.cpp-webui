@@ -40,7 +40,7 @@ def switch_sizes_and_ratio(height, width, ratio):
 
 def _snap_size(value):
     """Snaps a value to the size step and clamps it to the slider bounds."""
-    snapped = int(round(value / SIZE_STEP)) * SIZE_STEP
+    snapped = round(value / SIZE_STEP) * SIZE_STEP
     return max(SIZE_MIN, min(SIZE_MAX, snapped))
 
 
