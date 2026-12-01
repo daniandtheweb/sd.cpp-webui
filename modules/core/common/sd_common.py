@@ -77,7 +77,7 @@ def image_to_pil(value):
     return Image.fromarray(value)
 
 
-class CommonRunner():
+class CommonRunner:
     """
     Common class containing shared logic for CLI and server runners.
     """
