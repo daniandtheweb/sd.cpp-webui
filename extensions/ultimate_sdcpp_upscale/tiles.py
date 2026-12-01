@@ -9,6 +9,7 @@ import math
 from typing import NamedTuple
 
 from PIL import Image, ImageDraw, ImageFilter
+import itertools
 
 # The multiple a side must be: sd.cpp stretches anything else to the next
 # multiple of 64 (and generates that), so it is also the smallest side
@@ -77,10 +78,10 @@ def seam_rects(
     wide_x, wide_y = (width, width) if mode == BAND else (tile_w, tile_h)
     rects = []
     for x in xs[1:-1]:
-        for y0, y1 in zip(ys, ys[1:]):
+        for y0, y1 in itertools.pairwise(ys):
             rects.append((x - wide_x // 2, y0, x + wide_x // 2, y1))
     for y in ys[1:-1]:
-        for x0, x1 in zip(xs, xs[1:]):
+        for x0, x1 in itertools.pairwise(xs):
             rects.append((x0, y - wide_y // 2, x1, y + wide_y // 2))
     if mode == HALF_PLUS:
         for x in xs[1:-1]:
