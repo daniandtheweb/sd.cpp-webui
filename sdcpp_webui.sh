@@ -54,33 +54,32 @@ elif [ ! -x "sd-cli" ] && ! command -v "sd-cli" > /dev/null && \
   exit 1
 fi
 
-if [ ! -f "venv/bin/activate" ]; then
-    echo "Creating virtual environment..."
-    if ! python3 -m venv venv; then
-        echo "Error: failed to create the virtual environment."
-        exit 1
-    fi
+# One-time migration of the legacy environment name
+if [ -d venv ] && [ ! -d .venv ]; then
+    mv venv .venv
 fi
 
-echo "Activating virtual environment..."
-source "venv/bin/activate"
-
-# Only installs when something is missing; pip's output is shown
-if python3 check_requirements.py requirements.txt > /dev/null; then
-    echo "Requirements are installed."
+# Prefer a system uv; otherwise install uv into the project's .venv
+if command -v uv > /dev/null; then
+    UV=uv
+elif [ -x ".venv/bin/uv" ]; then
+    UV=".venv/bin/uv"
 else
-    echo "Some requirements are missing:"
-    python3 check_requirements.py requirements.txt || true
-    echo
-    echo "Installing the requirements..."
-    if ! pip install --disable-pip-version-check -r requirements.txt; then
-        echo "Error: failed to install the requirements."
+    echo "uv was not found: creating .venv and installing uv in it..."
+    if ! python3 -m venv .venv || ! .venv/bin/python -m pip install --disable-pip-version-check "uv==0.13.10"; then
+        echo "Error: failed to set up uv."
         exit 1
     fi
-    if ! python3 check_requirements.py requirements.txt > /dev/null; then
-        echo "Error: the requirements are still not met."
-        exit 1
-    fi
+    UV=".venv/bin/uv"
+fi
+
+# Sync the dependencies from uv.lock; a no-op when they are already
+# installed. --inexact keeps extension-installed packages, --no-dev
+# skips the dev group, --locked refuses to rewrite the lockfile.
+echo "Syncing dependencies..."
+if ! "$UV" sync --inexact --no-dev --locked; then
+    echo "Error: failed to sync the dependencies."
+    exit 1
 fi
 
 if [ $# -eq 0 ]; then
@@ -88,4 +87,4 @@ if [ $# -eq 0 ]; then
 else
     printf "\nStarting the WebUI with arguments: %s\n\n" "$*"
 fi
-python3 sdcpp_webui.py "$@"
+".venv/bin/python" sdcpp_webui.py "$@"

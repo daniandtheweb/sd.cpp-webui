@@ -16,7 +16,7 @@ __pycache__/
 sd*
 !sd*.py
 !*.ps1
-/venv
+/.venv
 .gradio/
 
 user_data/

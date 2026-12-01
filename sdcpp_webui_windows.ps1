@@ -94,40 +94,42 @@ if (-not $Server) {
     }
 }
 
-# --- Python Virtual Environment ---
-if (-not (Test-Path -Path ".\venv\Scripts\Activate.ps1")) {
-    Write-Host "Creating Python virtual environment..."
-    python -m venv venv
+# --- uv Setup ---
+# One-time migration of the legacy environment name
+if ((Test-Path -Path ".\venv") -and (-not (Test-Path -Path ".\.venv"))) {
+    Move-Item -Path ".\venv" -Destination ".\.venv"
+}
+
+# Prefer a system uv; otherwise install uv into the project's .venv
+if (Get-Command uv -ErrorAction SilentlyContinue) {
+    $UV = "uv"
+}
+elseif (Test-Path -Path ".\.venv\Scripts\uv.exe") {
+    $UV = ".\.venv\Scripts\uv.exe"
+}
+else {
+    Write-Host "uv was not found: creating .venv and installing uv in it..."
+    python -m venv .\.venv
     if ($LASTEXITCODE -ne 0) {
         Write-Host "Error: failed to create the virtual environment." -ForegroundColor Red
         exit 1
     }
-}
-
-Write-Host "Activating virtual environment..."
-. ".\venv\Scripts\Activate.ps1"
-
-# --- Requirements Check ---
-# Only installs when something is missing; pip's output is shown
-python .\check_requirements.py .\requirements.txt | Out-Null
-if ($LASTEXITCODE -eq 0) {
-    Write-Host "Requirements are installed."
-}
-else {
-    Write-Host "Some requirements are missing:"
-    python .\check_requirements.py .\requirements.txt
-    Write-Host ""
-    Write-Host "Installing the requirements..."
-    python -m pip install --disable-pip-version-check -r .\requirements.txt
+    & ".\.venv\Scripts\python.exe" -m pip install --disable-pip-version-check "uv==0.13.10"
     if ($LASTEXITCODE -ne 0) {
-        Write-Host "Error: failed to install the requirements." -ForegroundColor Red
+        Write-Host "Error: failed to install uv." -ForegroundColor Red
         exit 1
     }
-    python .\check_requirements.py .\requirements.txt | Out-Null
-    if ($LASTEXITCODE -ne 0) {
-        Write-Host "Error: the requirements are still not met." -ForegroundColor Red
-        exit 1
-    }
+    $UV = ".\.venv\Scripts\uv.exe"
+}
+
+# Sync the dependencies from uv.lock; a no-op when they are already
+# installed. --inexact keeps extension-installed packages, --no-dev
+# skips the dev group, --locked refuses to rewrite the lockfile.
+Write-Host "Syncing dependencies..."
+& $UV sync --inexact --no-dev --locked
+if ($LASTEXITCODE -ne 0) {
+    Write-Host "Error: failed to sync the dependencies." -ForegroundColor Red
+    exit 1
 }
 
 # --- Build Python Argument List ---
@@ -146,4 +148,4 @@ if ($pythonArgs.Count -eq 0) {
 else {
     Write-Host "Starting the WebUI with arguments: $($pythonArgs -join ' ')`n"
 }
-python .\sdcpp_webui.py $pythonArgs
+& ".\.venv\Scripts\python.exe" .\sdcpp_webui.py $pythonArgs
