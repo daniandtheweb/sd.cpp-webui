@@ -22,7 +22,7 @@ def list_devices(timeout: int = 10) -> list[str]:
     try:
         result = subprocess.run(
             [SD_EXE, '--list-devices'],
-            capture_output=True, text=True, timeout=timeout
+            capture_output=True, text=True, timeout=timeout, check=False
         )
     except (subprocess.SubprocessError, OSError):
         return []
