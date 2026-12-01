@@ -29,7 +29,7 @@ class PromptManager:
 
     def get_prompts(self) -> list[str]:
         """Returns a list of saved prompts."""
-        return sorted(list(self.prompts.keys()))
+        return sorted(self.prompts.keys())
 
     def add_prompt(self, name: str, positive: str, negative: str):
         """Adds or updates a prompt."""

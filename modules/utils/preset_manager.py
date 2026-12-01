@@ -44,7 +44,7 @@ class PresetManager:
     def get_presets(self) -> list[str]:
         """Returns a sorted list of all preset names (defaults + user)."""
         all_keys = set(self.default_presets.keys()).union(set(self.user_presets.keys()))
-        return sorted(list(all_keys))
+        return sorted(all_keys)
 
     def add_preset(self, name: str, **kwargs):
         if not name:
