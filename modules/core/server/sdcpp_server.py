@@ -6,7 +6,8 @@ import json
 import time
 import base64
 import threading
-from typing import Any, Generator
+from typing import Any
+from collections.abc import Generator
 
 import httpx
 from PIL import Image, ImageOps, PngImagePlugin
