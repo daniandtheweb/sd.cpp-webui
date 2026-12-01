@@ -47,7 +47,7 @@ class CommandRunner(CommonRunner):
         for d in dirs:
             os.makedirs(d, exist_ok=True)
             for f in os.listdir(d):
-                if (f.startswith('pprompt_') or f.startswith('nprompt_') or f.startswith('command_')) and f.endswith('.txt'):
+                if (f.startswith(('pprompt_', 'nprompt_', 'command_'))) and f.endswith('.txt'):
                     try:
                         # Strip all possible prefixes and the extension to get the number
                         num_str = f.replace('pprompt_', '').replace('nprompt_', '').replace('command_', '').replace('.txt', '')

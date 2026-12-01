@@ -39,7 +39,7 @@ class SubprocessManager:
             is_line_end = byte in (b'\r', b'\n')
             is_progress_end = (
                 (byte in (b's', b't') and
-                 (buffer.endswith(b'it/s') or buffer.endswith(b's/it'))) or
+                 (buffer.endswith((b'it/s', b's/it')))) or
                 (byte == b'K' and buffer.endswith(b'\x1b[K'))
             )
 
