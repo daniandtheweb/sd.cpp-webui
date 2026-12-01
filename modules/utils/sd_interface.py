@@ -50,17 +50,13 @@ def exe_name(mode="cli"):
 
             except subprocess.CalledProcessError as e:
                 failed_candidates.append(
-                    (
                      f"{executable_path} cannot be executed. " +
                      f"Stdout: {e.stdout.strip()}. Stderr: {e.stderr.strip()}"
-                    )
                 )
             except Exception as e:
                 failed_candidates.append(
-                    (
                      f"{executable_path} cannot be executed. " +
                      f"Exception: {str(e)}"
-                    )
                 )
 
     # If any candidates were found but failed execution, warn about them
