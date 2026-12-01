@@ -214,7 +214,7 @@ def test_key_map_is_generated():
 
 def test_settings_tab_has_no_hand_written_map():
     text = (ROOT / 'modules/interfaces/common/settings_tab.py').read_text()
-    assert not re.search(r"^\s*'in_\w+':\s*'def_", text, re.M)
+    assert not re.search(r"^\s*'in_\w+':\s*'def_", text, re.MULTILINE)
 
 
 def test_table_defaults_are_independent():
@@ -436,7 +436,7 @@ def test_sampler_and_scheduler_default_to_default():
         assert re.search(
             rf"^{name} = \['Default'\] \+ "
             rf"sd_choices\.get_choices\(\"{opt}\"\)",
-            constants, re.M), name
+            constants, re.MULTILINE), name
 
 
 def test_vae_tile_size_default_is_in_pixels():

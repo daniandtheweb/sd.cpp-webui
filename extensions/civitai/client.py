@@ -89,7 +89,7 @@ MODEL_FORMATS = ('.safetensors', '.sft', '.gguf', '.ckpt', '.pt', '.pth',
 _LINK = re.compile(
     r'(?:https?://)?(?:www\.)?civitai\.(?:com|red)/'
     r'(?:models/(\d+)(?:[^#\s]*?[?&]modelVersionId=(\d+))?'
-    r'|api/download/models/(\d+))', re.I)
+    r'|api/download/models/(\d+))', re.IGNORECASE)
 
 
 def parse_link(text: str) -> tuple[int | None, int | None] | None:
