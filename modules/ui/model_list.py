@@ -41,14 +41,11 @@ CSS = """
 JS = """
 const root = element.querySelector('.model-list') || element;
 const COLUMNS = [['name', 'Name'], ['bytes', 'Size'], ['time', 'Modified']];
-const CONFIRM_MS = 4000;
 
 let data = { folder: '', models: [], message: '', ok: true };
 let filter = '';
 let order = { key: 'name', down: false };
 let renaming = null;      // name of the model being renamed
-let armed = null;         // name whose Delete was clicked once
-let timer = null;
 
 let rows = null;
 let count = null;
@@ -63,7 +60,6 @@ function make(tag, className, text) {
 }
 
 function send(action, name, newName) {
-  armed = null;
   renaming = null;
   trigger('click', { action, name, new_name: newName || '' });
 }
@@ -146,20 +142,11 @@ function actionsCell(model) {
       button('Cancel', () => { renaming = null; renderRows(); }));
     return cell;
   }
-  const sure = armed === model.name;
   cell.append(
-    button('Rename', () => {
-      armed = null;
-      renaming = model.name;
-      renderRows();
-    }),
-    button(sure ? 'Click again to delete' : 'Delete', () => {
-      if (armed === model.name) return send('remove', model.name);
-      armed = model.name;
-      clearTimeout(timer);
-      timer = setTimeout(() => { armed = null; renderRows(); }, CONFIRM_MS);
-      renderRows();
-    }, sure ? 'danger' : ''));
+    button('Rename', () => { renaming = model.name; renderRows(); }),
+    button('Delete', () => {
+      if (window.confirm('Delete ' + model.name + '?')) send('remove', model.name);
+    }, 'danger'));
   return cell;
 }
 
@@ -208,7 +195,6 @@ function refresh() {
     if (value && Array.isArray(value.models)) data = value;
   } catch (e) { /* keep what is shown */ }
   renaming = null;
-  armed = null;
   renderRows();
 }
 
