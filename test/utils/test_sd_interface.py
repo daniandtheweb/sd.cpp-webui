@@ -22,7 +22,7 @@ def sd_binary(request, mocker) -> None:
     def which_side_effect(name):
         return "/usr/local/bin/sd" if name == "sd" else None
 
-    shutil_which_mock = mocker.patch(
+    mocker.patch(
         "modules.utils.sd_interface.shutil.which",
         side_effect=which_side_effect,
     )
