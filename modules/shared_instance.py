@@ -2,7 +2,6 @@
 
 import sys
 
-import modules.utils.queue as queue_manager
 from modules.settings import ConfigManager
 from modules.utils.file_utils import migrate_legacy_configs
 from modules.utils.preset_manager import PresetManager
@@ -56,8 +55,6 @@ config = ConfigManager()
 sd_choices = SDChoicesCache(mode=current_mode)
 
 subprocess_manager = SubprocessManager()
-
-queue_manager.start_worker()
 
 server_state = ServerState()
 
