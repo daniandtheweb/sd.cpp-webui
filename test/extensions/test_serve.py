@@ -13,7 +13,7 @@ def server(monkeypatch):
     monkeypatch.setattr(server_state, 'running', True)
     monkeypatch.setattr(server_state, 'launch_params', {
         'in_ckpt_model': "a.safetensors", 'in_cnnet': ""})
-    import modules.core.server.manager as manager
+    from modules.core.server import manager
     monkeypatch.setattr(manager, 'restart_server', calls.append)
     return calls
 
@@ -45,7 +45,7 @@ def test_the_server_restarts_with_what_is_missing_and_is_restored(server):
 
 
 def test_a_server_that_fails_to_start_is_brought_back(monkeypatch, server):
-    import modules.core.server.manager as manager
+    from modules.core.server import manager
     tried = []
 
     def restart(params):
