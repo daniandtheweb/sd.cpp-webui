@@ -23,7 +23,7 @@ Conditions (Option.when / Out.when), all of them must hold:
 This module must not import application modules.
 """
 
-from typing import Any, Callable, Dict, List, Optional
+from typing import Any, Callable
 
 from modules.options import convert as converters
 from modules.options import registry

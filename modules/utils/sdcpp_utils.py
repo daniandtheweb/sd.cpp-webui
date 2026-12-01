@@ -6,7 +6,7 @@ import os
 import subprocess
 import sys
 import time
-from typing import Any, Dict, List
+from typing import Any
 
 from modules.gallery import get_next_media
 from modules.shared_instance import SD_EXE

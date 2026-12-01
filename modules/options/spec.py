@@ -15,7 +15,7 @@ This module must not import application modules: config.py imports it.
 """
 
 from dataclasses import dataclass, field
-from typing import Any, Dict, Optional, Tuple, Union
+from typing import Any
 
 # No config default: the setting is UI-only (or only exists once saved).
 NO_DEFAULT = object()

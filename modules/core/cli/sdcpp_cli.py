@@ -4,7 +4,7 @@ import os
 import re
 import sys
 import subprocess
-from typing import Dict, Any, Generator
+from typing import Any, Generator
 
 import gradio as gr
 

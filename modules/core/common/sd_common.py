@@ -3,7 +3,7 @@
 import os
 import re
 from PIL import Image
-from typing import Dict, Any, Optional
+from typing import Any
 
 from modules.utils.file_utils import get_path
 from modules.utils.sdcpp_utils import extract_env_vars, generate_output_filename

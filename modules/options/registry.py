@@ -62,7 +62,7 @@ are explained in docs/terminology.md.
 This module must not import application modules: config.py imports it.
 """
 
-from typing import Any, Dict, List
+from typing import Any
 
 from modules.options.spec import NO_DEFAULT, Group, Option, Out
 

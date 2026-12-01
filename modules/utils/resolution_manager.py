@@ -1,7 +1,6 @@
 """sd.cpp-webui - utils - resolution preset management module"""
 
 import os
-from typing import List, Tuple
 
 from .file_utils import load_json, save_json
 

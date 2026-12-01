@@ -1,7 +1,6 @@
 """sd.cpp-webui - UI component for the generation progress bar"""
 
 import html
-from typing import Optional
 
 import gradio as gr
 

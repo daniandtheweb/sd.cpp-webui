@@ -3,7 +3,7 @@
 import os
 import json
 import shutil
-from typing import Any, Dict
+from typing import Any
 
 
 def get_path(directory, filename):

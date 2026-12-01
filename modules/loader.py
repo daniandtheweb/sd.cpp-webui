@@ -2,7 +2,6 @@
 
 import os
 import httpx
-from typing import List
 
 import gradio as gr
 

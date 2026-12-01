@@ -1,5 +1,4 @@
 import json
-import os
 import pytest
 from modules.utils.sd_interface import SDChoicesCache
 
