@@ -19,7 +19,7 @@ dev = [
 Repository = "https://github.com/daniandtheweb/sd.cpp-webui"
 
 [tool.ruff.lint]
-ignore = ["SIM117"]
+ignore = ["SIM117", "BLE001"]
 
 [tool.pytest.ini_options]
 filterwarnings = [
