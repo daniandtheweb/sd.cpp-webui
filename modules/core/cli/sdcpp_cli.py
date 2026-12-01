@@ -52,8 +52,7 @@ class CommandRunner(CommonRunner):
                         # Strip all possible prefixes and the extension to get the number
                         num_str = f.replace('pprompt_', '').replace('nprompt_', '').replace('command_', '').replace('.txt', '')
                         idx = int(num_str)
-                        if idx > max_idx:
-                            max_idx = idx
+                        max_idx = max(max_idx, idx)
                     except ValueError:
                         continue
         return max_idx + 1
