@@ -18,9 +18,9 @@ def reset_server_state():
     server_state.running = saved['running']
     server_state.latest_update = saved['latest_update']
     if 'ip' in saved:
-        setattr(server_state, 'ip', saved['ip'])
+        server_state.ip = saved['ip']
     if 'port' in saved:
-        setattr(server_state, 'port', saved['port'])
+        server_state.port = saved['port']
 
 
 def test_get_active_model_name_offline_sentinel(mocker):
