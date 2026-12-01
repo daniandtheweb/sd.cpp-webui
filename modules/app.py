@@ -1,9 +1,9 @@
 """sd.cpp-webui - application wiring and launch logic."""
 
+import argparse
+import json
 import os
 import sys
-import json
-import argparse
 import warnings
 
 import gradio as gr
@@ -11,18 +11,26 @@ import gradio as gr
 from modules.extensions.loader import load_extensions
 from modules.extensions.ui import render_extension_tabs, render_extensions_info
 from modules.interfaces.common.gallery_tab import (
-    gallery_block, cpy_2_txt2img_btn, cpy_2_img2img_btn, cpy_2_imgedit_btn,
-    cpy_2_any2video_btn, cpy_2_upscale_btn, info_params, path_info,
-    gallery, gallery_manager, def_page, txt2img_ctrl, page_num_select
+    cpy_2_any2video_btn,
+    cpy_2_img2img_btn,
+    cpy_2_imgedit_btn,
+    cpy_2_txt2img_btn,
+    cpy_2_upscale_btn,
+    def_page,
+    gallery,
+    gallery_block,
+    gallery_manager,
+    info_params,
+    page_num_select,
+    path_info,
+    txt2img_ctrl,
 )
 from modules.interfaces.common.models_tab import models_block
-from modules.interfaces.common.settings_tab import (
-    settings_block, restart_btn
-)
+from modules.interfaces.common.settings_tab import restart_btn, settings_block
 from modules.settings import ConfigManager
 from modules.ui.constants import FIELDS, SAMPLERS, SCHEDULERS
 from modules.utils.sdcpp_utils import restart_server
-from modules.utils.ui_events import RESYNC_JS, GALLERY_CSS
+from modules.utils.ui_events import GALLERY_CSS, RESYNC_JS
 
 
 def _is_within(real_path: str, base_real_path: str) -> bool:
@@ -219,14 +227,21 @@ def load_tab_modules(server):
     """
     if server:
         from modules.interfaces.server import (
-            txt2img_tab, img2img_tab, imgedit_tab,
-            any2video_tab, upscale_tab,
+            any2video_tab,
+            img2img_tab,
+            imgedit_tab,
+            txt2img_tab,
+            upscale_tab,
         )
         return dict(t2i=txt2img_tab, i2i=img2img_tab, ie=imgedit_tab,
                     v2v=any2video_tab, up=upscale_tab)
     from modules.interfaces.cli import (
-        txt2img_tab, img2img_tab, imgedit_tab,
-        any2video_tab, upscale_tab, convert_tab,
+        any2video_tab,
+        convert_tab,
+        img2img_tab,
+        imgedit_tab,
+        txt2img_tab,
+        upscale_tab,
     )
     return dict(t2i=txt2img_tab, i2i=img2img_tab, ie=imgedit_tab,
                 v2v=any2video_tab, up=upscale_tab, cvt=convert_tab)

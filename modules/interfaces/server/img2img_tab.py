@@ -4,52 +4,54 @@ from functools import partial
 
 import gradio as gr
 
-from modules.core.server.sdcpp_server import (
-    img2img_api, cancel_active_job
-)
+from modules.core.server.sdcpp_server import cancel_active_job, img2img_api
 from modules.extensions.ui import create_extensions_ui
 from modules.interfaces.server.controls import (
-    create_listen_ui, create_server_controls, bind_server_controls
+    bind_server_controls,
+    create_listen_ui,
+    create_server_controls,
 )
 from modules.shared_instance import config
-from modules.utils.image_utils import size_updater
-from modules.utils.ui_events import (
-    get_ordered_inputs, bind_generation_pipeline,
-    unet_tab_switch, ckpt_tab_switch,
-    update_interactivity, refresh_all_options
-)
-from modules.ui.models import create_img_model_sel_ui
-from modules.ui.loras import (
-    create_lora_sel_ui, bind_lora_events
-)
-from modules.ui.prompts import create_prompts_ui
-from modules.ui.generation_area import create_generation_area
-from modules.ui.model_presets import (
-    create_model_presets_ui, bind_model_presets_events
-)
-from modules.ui.generation_settings import (
-    create_quant_ui, create_generation_settings_ui,
-    create_bottom_generation_settings_ui
-)
-from modules.ui.upscale import create_upscl_ui
-from modules.ui.controlnet import create_cnnet_ui
 from modules.ui.adetailer import create_adetailer_ui
-from modules.ui.ipadapter import create_ipadapter_ui
+from modules.ui.cache import create_cache_ui
+
 # from modules.ui.chroma import create_chroma_ui
 # from modules.ui.qwen import create_qwen_ui
 from modules.ui.circular import create_circular_ui
-from modules.ui.photomaker import create_photomaker_ui
-from modules.ui.pulid import create_pulid_ui
-from modules.ui.timestep_shift import create_timestep_shift_ui
-from modules.ui.eta import create_eta_ui
-from modules.ui.taesd import create_taesd_ui
-from modules.ui.vae_tiling import create_vae_tiling_ui
-from modules.ui.cache import create_cache_ui
-from modules.ui.extra import create_extras_ui
-from modules.ui.output import create_output_ui
-from modules.ui.performance import create_performance_ui
+from modules.ui.controlnet import create_cnnet_ui
 from modules.ui.deprecated import create_deprecated_ui
 from modules.ui.environment import create_env_ui
+from modules.ui.eta import create_eta_ui
+from modules.ui.extra import create_extras_ui
+from modules.ui.generation_area import create_generation_area
+from modules.ui.generation_settings import (
+    create_bottom_generation_settings_ui,
+    create_generation_settings_ui,
+    create_quant_ui,
+)
+from modules.ui.ipadapter import create_ipadapter_ui
+from modules.ui.loras import bind_lora_events, create_lora_sel_ui
+from modules.ui.model_presets import bind_model_presets_events, create_model_presets_ui
+from modules.ui.models import create_img_model_sel_ui
+from modules.ui.output import create_output_ui
+from modules.ui.performance import create_performance_ui
+from modules.ui.photomaker import create_photomaker_ui
+from modules.ui.prompts import create_prompts_ui
+from modules.ui.pulid import create_pulid_ui
+from modules.ui.taesd import create_taesd_ui
+from modules.ui.timestep_shift import create_timestep_shift_ui
+from modules.ui.upscale import create_upscl_ui
+from modules.ui.vae_tiling import create_vae_tiling_ui
+from modules.utils.image_utils import size_updater
+from modules.utils.ui_events import (
+    bind_generation_pipeline,
+    ckpt_tab_switch,
+    get_ordered_inputs,
+    refresh_all_options,
+    unet_tab_switch,
+    update_interactivity,
+)
+
 # from modules.ui.experimental import create_experimental_ui
 
 

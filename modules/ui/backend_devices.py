@@ -6,10 +6,8 @@ from functools import partial
 import gradio as gr
 
 from modules.shared_instance import config
+from modules.utils.sdcpp_utils import build_device_choices, get_cached_devices
 from modules.utils.ui_events import update_interactivity
-from modules.utils.sdcpp_utils import (
-    build_device_choices, get_cached_devices
-)
 
 # Modules the CLI knows about (see SDBackendModule in the sd.cpp source)
 MODULES = [

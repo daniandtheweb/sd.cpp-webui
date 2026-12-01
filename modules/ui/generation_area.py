@@ -5,6 +5,7 @@ from typing import NamedTuple
 import gradio as gr
 
 from modules.utils.ui_events import OUTPUT_GALLERY_CLASS
+
 from .progress import create_progress_bar
 
 

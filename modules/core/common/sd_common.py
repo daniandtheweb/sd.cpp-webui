@@ -2,13 +2,14 @@
 
 import os
 import re
-from PIL import Image
 from typing import Any
 
+from PIL import Image
+
+from modules.options import convert, emit, registry
+from modules.shared_instance import SD_EXE, config
 from modules.utils.file_utils import get_path
 from modules.utils.sdcpp_utils import extract_env_vars, generate_output_filename
-from modules.shared_instance import config, SD_EXE
-from modules.options import convert, emit, registry
 
 LORA_TAG_PATTERN = re.compile(r'<lora:([^:]+):([^>]+)>')
 

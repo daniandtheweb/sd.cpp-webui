@@ -2,12 +2,11 @@
 
 import gradio as gr
 
+from modules.loader import get_models, reload_models
 from modules.shared_instance import config
-from modules.loader import (
-    get_models, reload_models
-)
 from modules.utils.image_utils import size_extractor
 from modules.utils.ui_events import update_interactivity
+
 from .constants import CONTROL_TYPES, RELOAD_SYMBOL
 
 

@@ -4,9 +4,7 @@ import pytest
 from modules.options import emit, registry, report
 from modules.options.emit import _key, _literal
 from modules.options.registry import OPTIONS
-from modules.options.spec import (
-    DEFAULT_SCOPES, GEN_KINDS, expand_scopes
-)
+from modules.options.spec import DEFAULT_SCOPES, GEN_KINDS, expand_scopes
 
 # A value that must come out of each converter
 SAMPLES = {

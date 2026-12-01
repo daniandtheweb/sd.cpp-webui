@@ -12,7 +12,6 @@ import os
 
 from modules.options import registry
 
-
 CURRENT_DIR = os.getcwd()
 
 # Folders: settings of the webui, not sd.cpp options

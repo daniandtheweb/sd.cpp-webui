@@ -4,21 +4,27 @@ from functools import partial
 
 import gradio as gr
 
-from modules.utils.math_utils import random_seed, reuse_last_seed
 from modules.shared_instance import config
-from modules.utils.ui_state import update_session_cache
-from modules.utils.ui_events import update_interactivity
 from modules.utils.image_utils import (
-    RATIO_OPTIONS, apply_ratio,
+    RATIO_OPTIONS,
+    apply_ratio,
     switch_sizes_and_ratio,
     sync_height_from_width,
-    sync_width_from_height
+    sync_width_from_height,
+)
+from modules.utils.math_utils import random_seed, reuse_last_seed
+from modules.utils.ui_events import update_interactivity
+from modules.utils.ui_state import update_session_cache
+
+from .constants import (
+    QUANTS,
+    RANDOM_SYMBOL,
+    REUSE_SYMBOL,
+    SAMPLERS,
+    SCHEDULERS,
+    SWITCH_V_SYMBOL,
 )
 from .resolutions import create_resolutions_ui
-from .constants import (
-    QUANTS, SAMPLERS, SCHEDULERS,
-    SWITCH_V_SYMBOL, RANDOM_SYMBOL, REUSE_SYMBOL
-)
 
 
 def create_quant_ui():

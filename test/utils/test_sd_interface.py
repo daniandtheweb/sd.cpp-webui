@@ -1,5 +1,7 @@
 import json
+
 import pytest
+
 from modules.utils.sd_interface import SDChoicesCache
 
 SD_VERSION = "master-367-b88cc32"

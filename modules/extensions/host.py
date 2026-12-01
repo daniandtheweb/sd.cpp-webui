@@ -510,8 +510,8 @@ def serving(changes: dict):
     """
     if _mode() != 'server':
         return None
-    from modules.shared_instance import server_state
     from modules.core.server.manager import restart_server
+    from modules.shared_instance import server_state
 
     if not server_state.running:
         raise RuntimeError("the server is not running")

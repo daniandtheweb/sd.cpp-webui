@@ -4,9 +4,9 @@ from functools import partial
 
 import gradio as gr
 
-from modules.utils.ui_events import update_interactivity
 from modules.shared_instance import config
 from modules.ui.constants import SAMPLERS
+from modules.utils.ui_events import update_interactivity
 
 
 def create_high_noise_generation_settings_ui():

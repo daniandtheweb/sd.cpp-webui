@@ -13,16 +13,16 @@ from collections.abc import Callable
 from modules.extensions import net, versions
 from modules.extensions.host import (
     Extension,
-    SettingSpec,
-    downloads_log_path,
-    default_params,
     GenerationStopped,
     Progress,
-    restore_server,
-    serving,
+    SettingSpec,
+    default_params,
+    downloads_log_path,
     extensions,
     generating,
     make_id,
+    restore_server,
+    serving,
     set_setting_value,
     setting_value,
 )

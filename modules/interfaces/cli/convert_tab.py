@@ -3,18 +3,11 @@
 import gradio as gr
 
 from modules.core.cli.sdcpp_cli import convert
-from modules.utils.ui_events import get_ordered_inputs
-from modules.shared_instance import (
-    config, subprocess_manager
-)
-from modules.loader import (
-    get_models, reload_models, model_choice
-)
+from modules.loader import get_models, model_choice, reload_models
+from modules.shared_instance import config, subprocess_manager
+from modules.ui.constants import LOG_LEVEL, MODELS, QUANTS, RELOAD_SYMBOL
 from modules.ui.progress import create_progress_bar
-from modules.ui.constants import (
-    MODELS, QUANTS, RELOAD_SYMBOL, LOG_LEVEL
-)
-
+from modules.utils.ui_events import get_ordered_inputs
 
 with gr.Blocks() as convert_block:
     inputs_map = {}

@@ -2,49 +2,49 @@
 
 import gradio as gr
 
-from modules.core.server.sdcpp_server import (
-    imgedit_api, cancel_active_job
-)
+from modules.core.server.sdcpp_server import cancel_active_job, imgedit_api
 from modules.extensions.ui import create_extensions_ui
 from modules.interfaces.server.controls import (
-    create_listen_ui, create_server_controls, bind_server_controls
+    bind_server_controls,
+    create_listen_ui,
+    create_server_controls,
 )
 from modules.shared_instance import config
-from modules.utils.image_utils import size_updater
-from modules.utils.ui_events import (
-    get_ordered_inputs, bind_generation_pipeline,
-    refresh_all_options
-)
-from modules.ui.models import create_imgedit_model_sel_ui
-from modules.ui.loras import (
-    create_lora_sel_ui, bind_lora_events
-)
-from modules.ui.prompts import create_prompts_ui
-from modules.ui.generation_area import create_generation_area
-from modules.ui.model_presets import (
-    create_model_presets_ui, bind_model_presets_events
-)
-from modules.ui.generation_settings import (
-    create_quant_ui, create_generation_settings_ui,
-    create_bottom_generation_settings_ui
-)
-from modules.ui.upscale import create_upscl_ui
-from modules.ui.controlnet import create_cnnet_ui
 from modules.ui.adetailer import create_adetailer_ui
+from modules.ui.cache import create_cache_ui
+
 # from modules.ui.qwen import create_qwen_ui
 from modules.ui.circular import create_circular_ui
-from modules.ui.photomaker import create_photomaker_ui
-from modules.ui.eta import create_eta_ui
-from modules.ui.ref_img import create_ref_img_ui
-from modules.ui.qwen_layered import create_qwen_layered_ui
-from modules.ui.taesd import create_taesd_ui
-from modules.ui.vae_tiling import create_vae_tiling_ui
-from modules.ui.cache import create_cache_ui
-from modules.ui.extra import create_extras_ui
-from modules.ui.output import create_output_ui
-from modules.ui.performance import create_performance_ui
+from modules.ui.controlnet import create_cnnet_ui
 from modules.ui.deprecated import create_deprecated_ui
 from modules.ui.environment import create_env_ui
+from modules.ui.eta import create_eta_ui
+from modules.ui.extra import create_extras_ui
+from modules.ui.generation_area import create_generation_area
+from modules.ui.generation_settings import (
+    create_bottom_generation_settings_ui,
+    create_generation_settings_ui,
+    create_quant_ui,
+)
+from modules.ui.loras import bind_lora_events, create_lora_sel_ui
+from modules.ui.model_presets import bind_model_presets_events, create_model_presets_ui
+from modules.ui.models import create_imgedit_model_sel_ui
+from modules.ui.output import create_output_ui
+from modules.ui.performance import create_performance_ui
+from modules.ui.photomaker import create_photomaker_ui
+from modules.ui.prompts import create_prompts_ui
+from modules.ui.qwen_layered import create_qwen_layered_ui
+from modules.ui.ref_img import create_ref_img_ui
+from modules.ui.taesd import create_taesd_ui
+from modules.ui.upscale import create_upscl_ui
+from modules.ui.vae_tiling import create_vae_tiling_ui
+from modules.utils.image_utils import size_updater
+from modules.utils.ui_events import (
+    bind_generation_pipeline,
+    get_ordered_inputs,
+    refresh_all_options,
+)
+
 # from modules.ui.experimental import create_experimental_ui
 
 

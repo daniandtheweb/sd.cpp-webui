@@ -1,8 +1,12 @@
 import gradio as gr
 
 from modules.utils.image_utils import (
-    RATIOS, RATIO_OPTIONS, apply_ratio, switch_sizes_and_ratio,
-    sync_height_from_width, sync_width_from_height
+    RATIO_OPTIONS,
+    RATIOS,
+    apply_ratio,
+    switch_sizes_and_ratio,
+    sync_height_from_width,
+    sync_width_from_height,
 )
 
 

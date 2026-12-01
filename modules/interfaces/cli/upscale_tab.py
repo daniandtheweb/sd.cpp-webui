@@ -6,23 +6,17 @@ import gradio as gr
 
 from modules.core.cli.sdcpp_cli import upscale
 from modules.extensions.host import register_generator
-from modules.utils.ui_events import (
-    get_ordered_inputs, update_interactivity,
-    OUTPUT_GALLERY_CLASS
-)
-from modules.utils.image_utils import (
-    switch_sizes, size_updater
-)
-from modules.shared_instance import (
-    config, subprocess_manager
-)
-from modules.loader import (
-    get_models, reload_models
-)
-from modules.ui.progress import create_progress_bar
+from modules.loader import get_models, reload_models
+from modules.shared_instance import config, subprocess_manager
+from modules.ui.constants import LOG_LEVEL, RELOAD_SYMBOL, SWITCH_V_SYMBOL
 from modules.ui.environment import create_env_ui
-from modules.ui.constants import RELOAD_SYMBOL, SWITCH_V_SYMBOL, LOG_LEVEL
-
+from modules.ui.progress import create_progress_bar
+from modules.utils.image_utils import size_updater, switch_sizes
+from modules.utils.ui_events import (
+    OUTPUT_GALLERY_CLASS,
+    get_ordered_inputs,
+    update_interactivity,
+)
 
 # Extensions can run an upscale too (api.generate)
 register_generator('upscale', upscale)

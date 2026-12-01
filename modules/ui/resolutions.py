@@ -3,6 +3,7 @@
 import gradio as gr
 
 from modules.shared_instance import resolution_manager
+
 from .constants import RELOAD_SYMBOL
 
 

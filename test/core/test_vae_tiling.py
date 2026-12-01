@@ -17,7 +17,7 @@ _TILING = {
 
 
 def _command(tmp_path, monkeypatch, video, **params):
-    from modules.core.cli.sdcpp_cli import Txt2ImgRunner, Any2VideoRunner
+    from modules.core.cli.sdcpp_cli import Any2VideoRunner, Txt2ImgRunner
     base = {
         'in_pprompt': 'a lovely cat',
         'in_nprompt': '',

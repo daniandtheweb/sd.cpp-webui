@@ -14,8 +14,8 @@ This module must not import application modules.
 import math
 import os
 import secrets
-from typing import Any
 from collections.abc import Callable
+from typing import Any
 
 # Legacy SD-API-style sampler names -> raw sd.cpp sample_method names
 SAMPLER_ALIASES = {

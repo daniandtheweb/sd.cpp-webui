@@ -8,8 +8,7 @@ from PIL import Image, ImageChops
 pytest.importorskip('extensions.ultimate_sdcpp_upscale')
 
 from extensions.ultimate_sdcpp_upscale import extension, settings, tiles
-from modules.extensions.host import (
-    GenerationStopped, Progress)
+from modules.extensions.host import GenerationStopped, Progress
 from modules.ui.progress import progress_update
 
 

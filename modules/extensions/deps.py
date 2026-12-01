@@ -22,7 +22,6 @@ import sys
 from packaging.requirements import InvalidRequirement, Requirement
 from packaging.utils import canonicalize_name
 
-
 # What makes a version "given": a pin, or a minimum and/or a maximum
 # ('!=' alone excludes a version and still allows anything else)
 VERSION_OPERATORS = frozenset({'==', '===', '~=', '>=', '>', '<=', '<'})

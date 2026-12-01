@@ -1,34 +1,33 @@
 """sd.cpp-webui - core - stable-diffusion.cpp server"""
 
-import os
+import base64
 import io
 import json
-import time
-import base64
+import os
 import threading
-from typing import Any
+import time
 from collections.abc import Generator
+from typing import Any
 
+import gradio as gr
 import httpx
 from PIL import Image, ImageOps, PngImagePlugin
 
-import gradio as gr
-
 from modules.core.common.sd_common import (
-    CommonRunner, LORA_TAG_PATTERN, image_to_pil,
-    has_output_index_spec, expand_output_index
+    LORA_TAG_PATTERN,
+    CommonRunner,
+    expand_output_index,
+    has_output_index_spec,
+    image_to_pil,
 )
 from modules.extensions.host import register_generator
 from modules.loader import get_loras
-from modules.utils.metadata_utils import (
-    find_sdcpp_generation, SDCPP_SEPARATOR
-)
-from modules.shared_instance import server_state
-from modules.ui.progress import progress_update
 from modules.options import emit
 from modules.options.convert import stem
+from modules.shared_instance import server_state
+from modules.ui.progress import progress_update
 from modules.utils.math_utils import remember_seed
-
+from modules.utils.metadata_utils import SDCPP_SEPARATOR, find_sdcpp_generation
 
 HIGH_NOISE_LORA_PREFIX = "|high_noise|"
 

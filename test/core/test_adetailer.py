@@ -101,8 +101,8 @@ def test_cli_enabled_without_detector(tmp_path, monkeypatch):
 # ----------------------------------------------------------------------
 
 def test_server_loads_detector_at_launch():
-    from modules.shared_instance import SD_CLI
     from modules.core.server.manager import ServerRunner
+    from modules.shared_instance import SD_CLI
     exe_dir = os.path.dirname(os.path.abspath(SD_CLI))
 
     runner = ServerRunner({

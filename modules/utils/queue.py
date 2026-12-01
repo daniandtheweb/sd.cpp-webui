@@ -3,7 +3,6 @@
 import queue
 import threading
 
-
 _job_queue = queue.Queue()
 _state_lock = threading.Lock()
 

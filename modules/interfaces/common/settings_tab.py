@@ -2,29 +2,25 @@
 
 import gradio as gr
 
-from modules.utils.ui_events import refresh_all_options
-from modules.shared_instance import (
-    config
-)
-from modules.ui.constants import (
-    SORT_OPTIONS, THEMES
+from modules.options import registry as option_registry
+from modules.shared_instance import config
+from modules.ui.cache import create_cache_ui
+from modules.ui.constants import SORT_OPTIONS, THEMES
+from modules.ui.deprecated import create_deprecated_ui
+from modules.ui.environment import create_env_ui
+from modules.ui.extra import create_extras_ui
+from modules.ui.folder_settings import create_folders_opt_ui
+from modules.ui.generation_settings import (
+    create_bottom_generation_settings_ui,
+    create_generation_settings_ui,
+    create_quant_ui,
 )
 from modules.ui.models import create_model_widget
-from modules.ui.generation_settings import (
-    create_quant_ui, create_generation_settings_ui,
-    create_bottom_generation_settings_ui
-)
-from modules.ui.folder_settings import create_folders_opt_ui
 from modules.ui.performance import create_performance_ui
-from modules.ui.deprecated import create_deprecated_ui
+from modules.ui.preview import create_preview_ui
 from modules.ui.taesd import create_taesd_ui
 from modules.ui.vae_tiling import create_vae_tiling_ui
-from modules.ui.cache import create_cache_ui
-from modules.ui.extra import create_extras_ui
-from modules.ui.preview import create_preview_ui
-from modules.ui.environment import create_env_ui
-from modules.options import registry as option_registry
-
+from modules.utils.ui_events import refresh_all_options
 
 OUTPUT_SCHEMES = ["Sequential", "Timestamp", "TimestampMS", "EpochTime"]
 

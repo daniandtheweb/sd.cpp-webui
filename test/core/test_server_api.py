@@ -367,7 +367,7 @@ class FakeServer:
 @pytest.fixture
 def fake_server(mocker, tmp_path):
     from modules.core.server import sdcpp_server
-    from modules.shared_instance import server_state, config
+    from modules.shared_instance import config, server_state
     mocker.patch.object(sdcpp_server.ApiTaskRunner, 'POLL_INTERVAL', 0.01)
     mocker.patch.object(sdcpp_server.ApiTaskRunner, 'PROGRESS_INTERVAL', 0.01)
     mocker.patch.object(server_state, 'running', True)
@@ -582,8 +582,8 @@ def test_stop_keeps_the_last_preview_saved_and_shown(app_root, tmp_path):
 
 
 def test_server_launch_passes_context_settings(app_root):
-    from modules.shared_instance import config
     from modules.core.server.manager import ServerRunner
+    from modules.shared_instance import config
 
     saved = config.data.get('upscl_dir')
     (app_root / 'upscalers').mkdir(exist_ok=True)

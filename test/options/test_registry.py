@@ -7,8 +7,12 @@ import pytest
 from modules.options import convert, emit, registry
 from modules.options.registry import GROUPS, OPTIONS
 from modules.options.spec import (
-    ALL_KINDS, GEN_KINDS, IMAGE_KINDS, NO_DEFAULT, SCOPE_ALIASES,
-    expand_scopes
+    ALL_KINDS,
+    GEN_KINDS,
+    IMAGE_KINDS,
+    NO_DEFAULT,
+    SCOPE_ALIASES,
+    expand_scopes,
 )
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -505,7 +509,7 @@ def test_max_vram_needs_its_checkbox_and_a_budget(kind, target):
 
 def test_default_model_folders_come_from_the_registry():
     """The config checks default models against the registry's folders."""
-    from modules.settings import ConfigManager, DEFAULT_SETTINGS, DIR_DEFAULTS
+    from modules.settings import DEFAULT_SETTINGS, DIR_DEFAULTS, ConfigManager
     assert ConfigManager.PATH_MAP == registry.default_model_folders()
     assert ConfigManager.PATH_MAP['def_ckpt'] == 'ckpt_dir'     # default_key
     assert ConfigManager.PATH_MAP['def_t5xxl'] == 'txt_enc_dir'  # def_<name>

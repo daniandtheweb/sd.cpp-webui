@@ -22,7 +22,11 @@ import sys
 
 from modules.options import registry
 from modules.options.spec import (
-    DEFAULT_SCOPES, GEN_KINDS, IMAGE_KINDS, Option, expand_scopes
+    DEFAULT_SCOPES,
+    GEN_KINDS,
+    IMAGE_KINDS,
+    Option,
+    expand_scopes,
 )
 
 # What the server can generate: the image kinds and video

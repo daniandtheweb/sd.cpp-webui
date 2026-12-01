@@ -72,7 +72,7 @@ def test_gallery_name_sort_is_natural(gallery_dir):
 
 
 def test_gallery_page_count(gallery_dir):
-    from modules.gallery import GalleryManager, PAGE_SIZE
+    from modules.gallery import PAGE_SIZE, GalleryManager
 
     _add_images(gallery_dir, [f"{i}.png" for i in range(PAGE_SIZE + 1)])
     manager = GalleryManager()
@@ -119,8 +119,8 @@ def test_gallery_delete_removes_selected_file(gallery_dir):
 
 
 def test_get_next_media_counts_videos(tmp_path):
-    from modules.shared_instance import config
     from modules.gallery import get_next_media
+    from modules.shared_instance import config
 
     saved = config.data.get('any2video_dir')
     target = tmp_path / "any2video"

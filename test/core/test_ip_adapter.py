@@ -83,8 +83,8 @@ def test_cli_enabled_without_reference_image(tmp_path, monkeypatch):
 # ----------------------------------------------------------------------
 
 def _server_command(**params):
-    from modules.shared_instance import SD_CLI
     from modules.core.server.manager import ServerRunner
+    from modules.shared_instance import SD_CLI
     exe_dir = os.path.dirname(os.path.abspath(SD_CLI))
     base = {'in_ip': '127.0.0.1', 'in_port': 1234}
     base.update({

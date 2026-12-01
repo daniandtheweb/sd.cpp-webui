@@ -7,7 +7,11 @@ import gradio as gr
 
 from modules.ui.model_list import create_model_list
 from modules.utils.model_files import (
-    MODEL_TYPES, list_models, model_folder, remove_model, rename_model
+    MODEL_TYPES,
+    list_models,
+    model_folder,
+    remove_model,
+    rename_model,
 )
 
 

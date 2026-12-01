@@ -1,10 +1,10 @@
 """sd.cpp-webui - Interface for the sdcpp executable"""
 
+import hashlib
+import json
 import os
 import re
-import json
 import shutil
-import hashlib
 import subprocess
 
 

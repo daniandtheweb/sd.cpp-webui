@@ -2,10 +2,9 @@
 
 import gradio as gr
 
-from modules.loader import (
-    get_models, reload_models
-)
+from modules.loader import get_models, reload_models
 from modules.shared_instance import config
+
 from .constants import RELOAD_SYMBOL
 
 

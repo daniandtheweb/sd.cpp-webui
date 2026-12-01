@@ -182,7 +182,7 @@ class FakeVideoServer:
 
 def test_job_saves_the_video_container(mocker, tmp_path):
     from modules.core.server import sdcpp_server
-    from modules.shared_instance import server_state, config
+    from modules.shared_instance import config, server_state
     mocker.patch.object(sdcpp_server.ApiTaskRunner, 'POLL_INTERVAL', 0.01)
     mocker.patch.object(sdcpp_server.ApiTaskRunner, 'PROGRESS_INTERVAL', 0.01)
     mocker.patch.object(server_state, 'running', True)

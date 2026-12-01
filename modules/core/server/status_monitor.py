@@ -1,11 +1,10 @@
 """sd.cpp-webui - core - Server status monitor module"""
 
+import gradio as gr
 import httpx
 
-import gradio as gr
-
-from modules.shared_instance import server_state
 import modules.utils.streaming_queue as queue_manager
+from modules.shared_instance import server_state
 
 
 def get_server_status():

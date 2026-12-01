@@ -63,8 +63,8 @@ def test_cli_empty_is_omitted(tmp_path, monkeypatch, value):
 
 
 def test_server_sends_them_per_request():
-    from modules.core.server.manager import ServerRunner
     from modules.core.server import sdcpp_server
+    from modules.core.server.manager import ServerRunner
     runner = ServerRunner({
         'in_ip': '127.0.0.1', 'in_port': 1234, **_EXTRA_ARGS,
     })

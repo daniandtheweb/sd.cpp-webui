@@ -40,8 +40,8 @@ def exe_name_mock(mocker):
 
 
 def test_api_runners_sequential_output_paths(app_root):
-    from modules.shared_instance import config
     from modules.core.server import sdcpp_server
+    from modules.shared_instance import config
 
     dir_paths = {}
     for name in ("txt2img", "img2img", "imgedit"):
@@ -94,8 +94,8 @@ def test_api_runners_sequential_output_paths(app_root):
 
 
 def test_server_startup_command(app_root):
-    from modules.shared_instance import config, SD_CLI, SD_SERVER
     from modules.core.server.manager import ServerRunner
+    from modules.shared_instance import SD_CLI, SD_SERVER, config
 
     exe_dir = os.path.dirname(os.path.abspath(SD_CLI))
 

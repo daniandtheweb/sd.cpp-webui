@@ -2,15 +2,11 @@
 
 import gradio as gr
 
-from modules.core.server.manager import (
-    start_server, stop_server
-)
-from modules.core.server.live_status import (
-    start_watcher, stop_watcher, status_stream
-)
+from modules.core.server.live_status import start_watcher, status_stream, stop_watcher
+from modules.core.server.manager import start_server, stop_server
 from modules.shared_instance import server_state
-from modules.utils import streaming_queue as queue_manager
 from modules.ui.progress import progress_update
+from modules.utils import streaming_queue as queue_manager
 
 
 def _is_interactive_update(update):

@@ -1,9 +1,7 @@
 """A1111-style metadata string: Default sampler / scheduler."""
 import pytest
 
-from modules.utils.metadata_utils import (
-    build_a1111_metadata, parse_a1111_text
-)
+from modules.utils.metadata_utils import build_a1111_metadata, parse_a1111_text
 
 PARAMS = {
     'in_pprompt': 'a cat', 'in_nprompt': 'blurry', 'in_steps': 20,

@@ -11,12 +11,12 @@ import gradio as gr
 from modules.extensions.host import registered_outputs
 from modules.shared_instance import config
 from modules.utils.image_utils import size_extractor
-from modules.utils.video_utils import get_avi_resolution
 from modules.utils.metadata_utils import (
-    parse_png_metadata, parse_jpg_metadata,
-    extract_params_from_text
+    extract_params_from_text,
+    parse_jpg_metadata,
+    parse_png_metadata,
 )
-
+from modules.utils.video_utils import get_avi_resolution
 
 PAGE_SIZE = 16
 

@@ -4,7 +4,6 @@ import html
 
 import gradio as gr
 
-
 PROGRESS_CSS = """
 .gen-progress-bar {
     position: relative;

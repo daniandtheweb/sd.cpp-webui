@@ -3,16 +3,14 @@
 import gradio as gr
 
 from modules.extensions.host import (
-    registered_gallery_actions, registered_outputs, run_gallery_action
+    registered_gallery_actions,
+    registered_outputs,
+    run_gallery_action,
 )
 from modules.extensions.ui import ensure_loaded
 from modules.gallery import EXTENSION_CTRL_BASE, GalleryManager
-
 from modules.shared_instance import config
-from modules.ui.constants import (
-    FIELDS, SORT_OPTIONS
-)
-
+from modules.ui.constants import FIELDS, SORT_OPTIONS
 
 ensure_loaded()
 ext_outputs = registered_outputs()

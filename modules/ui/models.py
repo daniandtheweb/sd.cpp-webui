@@ -4,14 +4,10 @@ import os
 
 import gradio as gr
 
+from modules.loader import SUPPORTED_EXTENSIONS, get_loras, get_models, reload_models
 from modules.shared_instance import config
-from modules.loader import (
-    get_models, reload_models,
-    get_loras, SUPPORTED_EXTENSIONS
-)
-from modules.utils.ui_state import (
-    get_session_value, update_session_cache
-)
+from modules.utils.ui_state import get_session_value, update_session_cache
+
 from .constants import RELOAD_SYMBOL
 
 

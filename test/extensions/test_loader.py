@@ -3,6 +3,7 @@ import shutil
 
 import pytest
 
+from modules.extensions import loader
 from modules.extensions.api import api_for
 from modules.extensions.host import (
     extensions,
@@ -12,7 +13,6 @@ from modules.extensions.host import (
     run_post,
     run_pre,
 )
-from modules.extensions import loader
 from modules.extensions.loader import load_extensions
 
 GOOD = '''

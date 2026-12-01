@@ -10,16 +10,17 @@ import gradio as gr
 
 import modules.utils.streaming_queue as queue_manager
 from modules.extensions.host import (
-    GenerationStopped, Progress, generation_tab, register_generator, run_post,
-    run_pre, run_replace
+    GenerationStopped,
+    Progress,
+    generation_tab,
+    register_generator,
+    run_post,
+    run_pre,
+    run_replace,
 )
+from modules.shared_instance import model_state, sd_choices
 from modules.ui.progress import progress_update
-from modules.shared_instance import (
-    sd_choices, model_state
-)
-from modules.utils.sdcpp_utils import (
-    get_cached_devices, refresh_device_cache
-)
+from modules.utils.sdcpp_utils import get_cached_devices, refresh_device_cache
 
 # Populate the device cache on the first launch (mirrors sd_choices)
 if not get_cached_devices():

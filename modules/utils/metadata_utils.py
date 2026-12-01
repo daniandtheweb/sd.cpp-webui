@@ -1,9 +1,10 @@
 """sd.cpp-webui - utils - metadata generation and parsing module"""
 
+import json
 import os
 import re
-import json
 from typing import Any
+
 from PIL import Image, PngImagePlugin
 
 

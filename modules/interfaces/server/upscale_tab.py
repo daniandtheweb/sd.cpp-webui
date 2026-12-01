@@ -7,8 +7,7 @@ from modules.loader import get_models, reload_models
 from modules.shared_instance import config
 from modules.ui.constants import RELOAD_SYMBOL
 from modules.ui.progress import create_progress_bar
-from modules.utils.ui_events import get_ordered_inputs, OUTPUT_GALLERY_CLASS
-
+from modules.utils.ui_events import OUTPUT_GALLERY_CLASS, get_ordered_inputs
 
 with gr.Blocks() as upscale_server_block:
     upscl_dir_txt = gr.Textbox(value=config.get('upscl_dir'), visible=False)
