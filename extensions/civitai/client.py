@@ -242,8 +242,8 @@ def destination(model: dict, file: dict, chosen: str | None) -> str | None:
     type says (None when it has none: the user has to choose).
     """
     if chosen and chosen != AUTO:
-        return chosen if chosen in dict(
-            (value, label) for label, value in DESTINATIONS) else None
+        return chosen if chosen in {
+            value for _, value in DESTINATIONS} else None
     return kind_of_file(model, file)
 
 
