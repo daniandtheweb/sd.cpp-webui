@@ -18,6 +18,9 @@ dev = [
 [project.urls]
 Repository = "https://github.com/daniandtheweb/sd.cpp-webui"
 
+[tool.ruff]
+required-version = ">=0.16"
+
 [tool.ruff.lint]
 ignore = ["SIM117", "BLE001"]
 
