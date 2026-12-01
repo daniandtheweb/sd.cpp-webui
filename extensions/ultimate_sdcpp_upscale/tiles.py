@@ -153,7 +153,7 @@ def _span(low: int, high: int, length: int, padding: int,
 def _crop_box(core: tuple, size: tuple[int, int], padding: int,
               target: tuple | None = None) -> tuple:
     """The tile with its padding, as a box in the image."""
-    tx, ty = target if target else (None, None)
+    tx, ty = target or (None, None)
     left, right = _span(core[0], core[2], size[0], padding, tx)
     top, bottom = _span(core[1], core[3], size[1], padding, ty)
     return left, top, right, bottom
