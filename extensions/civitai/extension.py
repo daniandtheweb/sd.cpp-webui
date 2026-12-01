@@ -181,8 +181,9 @@ def _learn(api, models: list):
     """Remember the base models seen, for the filter. Never in the way."""
     try:
         client.remember(_bases_path(api), models)
-    except Exception:
-        pass
+    except Exception as error:
+        print("civitai: could not remember the base models: "
+              f"{type(error).__name__}: {error}")
 
 
 def _bases_path(api) -> str:
