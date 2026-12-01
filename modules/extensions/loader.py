@@ -57,9 +57,10 @@ def _loaded_ids() -> list[str]:
 def load_extensions(config) -> list[str]:
     """
     Load the extensions of config's ext_dir, once; return the ids of
-    the loaded ones. A later call returns the same result: the tab
-    modules ask for the extensions while they are imported, before
-    the app's main() runs. Does nothing unless --extensions was given.
+    the loaded ones. A later call returns the same result: the common
+    tab modules ask for the extensions while they are imported, before
+    the app's main() runs; the mode tabs ask again later. Does nothing
+    unless --extensions was given.
     """
     global _loaded
     if _loaded:

@@ -10,46 +10,11 @@ import gradio as gr
 
 from modules.extensions.loader import load_extensions
 from modules.extensions.ui import render_extension_tabs, render_extensions_info
-from modules.interfaces.cli.txt2img_tab import (
-    txt2img_block, txt2img_params
-)
-from modules.interfaces.server.txt2img_tab import (
-    txt2img_server_block, txt2img_server_params
-)
-from modules.interfaces.cli.img2img_tab import (
-    img2img_block, img2img_params, img_inp_img2img
-)
-from modules.interfaces.server.img2img_tab import (
-    img2img_server_block, img2img_server_params,
-    img_inp_img2img_server
-)
-from modules.interfaces.cli.imgedit_tab import (
-    imgedit_block, width_imgedit, height_imgedit,
-    ref_img_imgedit
-)
-from modules.interfaces.server.imgedit_tab import (
-    imgedit_server_block, width_imgedit_server,
-    height_imgedit_server, ref_img_imgedit_server
-)
-from modules.interfaces.cli.any2video_tab import (
-    any2video_block, any2video_params, img_inp_any2video
-)
-from modules.interfaces.server.any2video_tab import (
-    any2video_server_block, any2video_server_params,
-    img_inp_any2video_server
-)
-from modules.interfaces.server.upscale_tab import (
-    upscale_server_block, img_inp_upscale_server
-)
-from modules.interfaces.cli.upscale_tab import (
-    upscale_block, img_inp_upscale
-)
 from modules.interfaces.common.gallery_tab import (
     gallery_block, cpy_2_txt2img_btn, cpy_2_img2img_btn, cpy_2_imgedit_btn,
     cpy_2_any2video_btn, cpy_2_upscale_btn, info_params, path_info,
     gallery, gallery_manager, def_page, txt2img_ctrl, page_num_select
 )
-from modules.interfaces.cli.convert_tab import convert_block
 from modules.interfaces.common.models_tab import models_block
 from modules.interfaces.common.settings_tab import (
     settings_block, restart_btn
@@ -244,21 +209,45 @@ def build_launch_args(
     return launch_args
 
 
-def render_server_ui():
+def load_tab_modules(server):
+    """Import the active mode's tab modules and return them as a dict.
+
+    Must be called before entering the main block's context: each tab
+    module builds its own gr.Blocks at import, and a gr.Blocks built
+    inside an active Blocks context gets merged into that context's
+    tree, breaking the layout. Only the active mode's tabs are built.
+    """
+    if server:
+        from modules.interfaces.server import (
+            txt2img_tab, img2img_tab, imgedit_tab,
+            any2video_tab, upscale_tab,
+        )
+        return dict(t2i=txt2img_tab, i2i=img2img_tab, ie=imgedit_tab,
+                    v2v=any2video_tab, up=upscale_tab)
+    from modules.interfaces.cli import (
+        txt2img_tab, img2img_tab, imgedit_tab,
+        any2video_tab, upscale_tab, convert_tab,
+    )
+    return dict(t2i=txt2img_tab, i2i=img2img_tab, ie=imgedit_tab,
+                v2v=any2video_tab, up=upscale_tab, cvt=convert_tab)
+
+
+def render_server_ui(m):
+    t2i, i2i, ie, v2v, up = m['t2i'], m['i2i'], m['ie'], m['v2v'], m['up']
     gr.Markdown("# <center>sd.cpp-webui - server</center>")
     with gr.Tabs() as tabs:
         with gr.TabItem("txt2img", id="txt2img"):
-            txt2img_server_block.render()
+            t2i.txt2img_server_block.render()
         with gr.TabItem("img2img", id="img2img"):
-            img2img_server_block.render()
+            i2i.img2img_server_block.render()
         with gr.TabItem("imgedit", id="imgedit"):
-            imgedit_server_block.render()
+            ie.imgedit_server_block.render()
         with gr.TabItem("any2video", id="any2video"):
-            any2video_server_block.render()
+            v2v.any2video_server_block.render()
         with gr.TabItem("Gallery", id="gallery") as gallery_tab:
             gallery_block.render()
         with gr.TabItem("Upscaler", id="upscale"):
-            upscale_server_block.render()
+            up.upscale_server_block.render()
         with gr.TabItem("Models", id="models"):
             models_block.render()
         render_extension_tabs()
@@ -266,26 +255,38 @@ def render_server_ui():
             settings_block.render()
         render_extensions_info()
 
-    return tabs, gallery_tab
+    return tabs, gallery_tab, {
+        't2i': t2i.txt2img_server_params,
+        'i2i': i2i.img2img_server_params,
+        'i2i_inp': i2i.img_inp_img2img_server,
+        'ie_width': ie.width_imgedit_server,
+        'ie_height': ie.height_imgedit_server,
+        'ie_ref': ie.ref_img_imgedit_server,
+        'v2v': v2v.any2video_server_params,
+        'v2v_inp': v2v.img_inp_any2video_server,
+        'up': up.img_inp_upscale_server,
+    }
 
 
-def render_cli_ui():
+def render_cli_ui(m):
+    t2i, i2i, ie, v2v, up, cvt = (
+        m['t2i'], m['i2i'], m['ie'], m['v2v'], m['up'], m['cvt'])
     gr.Markdown("# <center>sd.cpp-webui - cli</center>")
     with gr.Tabs() as tabs:
         with gr.TabItem("txt2img", id="txt2img"):
-            txt2img_block.render()
+            t2i.txt2img_block.render()
         with gr.TabItem("img2img", id="img2img"):
-            img2img_block.render()
+            i2i.img2img_block.render()
         with gr.TabItem("imgedit", id="imgedit"):
-            imgedit_block.render()
+            ie.imgedit_block.render()
         with gr.TabItem("any2video", id="any2video"):
-            any2video_block.render()
+            v2v.any2video_block.render()
         with gr.TabItem("Gallery", id="gallery") as gallery_tab:
             gallery_block.render()
         with gr.TabItem("Upscaler", id="upscale"):
-            upscale_block.render()
+            up.upscale_block.render()
         with gr.TabItem("Checkpoint Converter", id="convert"):
-            convert_block.render()
+            cvt.convert_block.render()
         with gr.TabItem("Models", id="models"):
             models_block.render()
         render_extension_tabs()
@@ -293,10 +294,20 @@ def render_cli_ui():
             settings_block.render()
         render_extensions_info()
 
-    return tabs, gallery_tab
+    return tabs, gallery_tab, {
+        't2i': t2i.txt2img_params,
+        'i2i': i2i.img2img_params,
+        'i2i_inp': i2i.img_inp_img2img,
+        'ie_width': ie.width_imgedit,
+        'ie_height': ie.height_imgedit,
+        'ie_ref': ie.ref_img_imgedit,
+        'v2v': v2v.any2video_params,
+        'v2v_inp': v2v.img_inp_any2video,
+        'up': up.img_inp_upscale,
+    }
 
 
-def bind_ui_events(server: bool, tabs, gallery_tab, gallery_loaded_state):
+def bind_ui_events(tabs, gallery_tab, gallery_loaded_state, ui):
     common_inputs = [info_params[f] for f in FIELDS]
 
     gallery_tab.select(
@@ -307,14 +318,14 @@ def bind_ui_events(server: bool, tabs, gallery_tab, gallery_loaded_state):
         ]
     )
 
-    t2i_params = txt2img_server_params if server else txt2img_params
-    i2i_params = img2img_server_params if server else img2img_params
-    i2i_inp = img_inp_img2img_server if server else img_inp_img2img
-    ie_width = width_imgedit_server if server else width_imgedit
-    ie_height = height_imgedit_server if server else height_imgedit
-    ie_ref = ref_img_imgedit_server if server else ref_img_imgedit
-    v2v_params = any2video_server_params if server else any2video_params
-    v2v_inp = img_inp_any2video_server if server else img_inp_any2video
+    t2i_params = ui['t2i']
+    i2i_params = ui['i2i']
+    i2i_inp = ui['i2i_inp']
+    ie_width = ui['ie_width']
+    ie_height = ui['ie_height']
+    ie_ref = ui['ie_ref']
+    v2v_params = ui['v2v']
+    v2v_inp = ui['v2v_inp']
 
     # Copy data from gallery image to txt2img.
     cpy_2_txt2img_btn.click(
@@ -343,7 +354,7 @@ def bind_ui_events(server: bool, tabs, gallery_tab, gallery_loaded_state):
     cpy_2_upscale_btn.click(
         create_copy_fn("upscale"),
         inputs=[path_info],
-        outputs=[tabs, img_inp_upscale_server if server else img_inp_upscale]
+        outputs=[tabs, ui['up']]
     )
 
     restart_btn.click(
@@ -367,6 +378,10 @@ def sdcpp_launch(
             config.data, os.path.abspath(os.getcwd())
         )
 
+    # Must happen before entering the main block's context; see
+    # load_tab_modules for why. The .render() calls stay inside it.
+    tab_modules = load_tab_modules(server)
+
     with gr.Blocks(
         title="sd.cpp-webui"
     ) as sdcpp:
@@ -374,11 +389,11 @@ def sdcpp_launch(
         gallery_loaded_state = gr.State(value=False)
 
         if server:
-            tabs, gallery_tab = render_server_ui()
+            tabs, gallery_tab, ui = render_server_ui(tab_modules)
         else:
-            tabs, gallery_tab = render_cli_ui()
+            tabs, gallery_tab, ui = render_cli_ui(tab_modules)
 
-        bind_ui_events(server, tabs, gallery_tab, gallery_loaded_state)
+        bind_ui_events(tabs, gallery_tab, gallery_loaded_state, ui)
 
     # Pass the arguments to sdcpp.launch with argument unpacking
     sdcpp.launch(
