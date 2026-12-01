@@ -13,4 +13,4 @@ docs/terminology.md.
 from modules.settings.defaults import DEFAULT_SETTINGS, DIR_DEFAULTS
 from modules.settings.store import ConfigManager
 
-__all__ = ['ConfigManager', 'DEFAULT_SETTINGS', 'DIR_DEFAULTS']
+__all__ = ['DEFAULT_SETTINGS', 'DIR_DEFAULTS', 'ConfigManager']
