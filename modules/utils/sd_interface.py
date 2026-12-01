@@ -199,7 +199,7 @@ class SDChoicesCache:
         cache_valid = False
         if os.path.exists(self._CACHE_FILE):
             try:
-                with open(self._CACHE_FILE, "r", encoding="utf-8") as f:
+                with open(self._CACHE_FILE, encoding="utf-8") as f:
                     data = json.load(f)
 
                 current_sd_hash = self._hash_file(self.SD_PATH)

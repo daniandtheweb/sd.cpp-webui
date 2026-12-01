@@ -169,7 +169,7 @@ def load_credentials(filepath: str = "credentials.json"):
     """
     try:
         if os.path.exists(filepath):
-            with open(filepath, 'r') as file:
+            with open(filepath) as file:
                 data = json.load(file)
 
             # Gradio expects auth to be a list of tuples:
