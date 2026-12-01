@@ -18,6 +18,9 @@ dev = [
 [project.urls]
 Repository = "https://github.com/daniandtheweb/sd.cpp-webui"
 
+[tool.ruff.lint]
+ignore = ["SIM117"]
+
 [tool.pytest.ini_options]
 filterwarnings = [
     # Ignore the specific deprecation warning from the websockets library
