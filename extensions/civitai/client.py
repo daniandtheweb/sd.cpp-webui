@@ -186,7 +186,7 @@ def find(api, site, key, model_id, version_id) -> dict:
     version = api.fetch_json(
         api_url(site, f'model-versions/{version_id}'), headers(key))
     if not isinstance(version, dict):
-        raise ValueError("unexpected answer")
+        raise ValueError("unexpected answer")  # noqa: TRY004
     info = version.get('model') or {}
     return {'id': version.get('modelId'), 'name': info.get('name', ''),
             'type': info.get('type', ''), 'modelVersions': [version]}
@@ -347,7 +347,7 @@ def version_meta(api, site, key, version_id) -> dict[str, dict]:
     version, which lists up to 10 pictures.)
     """
     if not isinstance(version_id, int) or isinstance(version_id, bool):
-        raise ValueError("not a version")
+        raise TypeError("not a version")
     answer = api.fetch_json(
         api_url(site, f'model-versions/{version_id}'), headers(key))
     found = {}
