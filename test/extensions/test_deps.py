@@ -96,7 +96,7 @@ def test_loader_installs_missing_requires_when_confirmed(
             'Metadata-Version: 2.1\nName: sdcpp_fake_pkg\nVersion: 1.0\n')
         monkeypatch.syspath_prepend(str(tmp_path))
         deps.importlib.invalidate_caches()
-        return None
+        return
 
     monkeypatch.setattr(deps, 'install', fake_install)
     monkeypatch.setattr(deps, 'ask_install', lambda name, reqs, reasons=None: True)
