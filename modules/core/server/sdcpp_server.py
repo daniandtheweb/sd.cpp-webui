@@ -7,7 +7,7 @@ import os
 import threading
 import time
 from collections.abc import Generator
-from typing import Any
+from typing import Any, ClassVar
 
 import gradio as gr
 import httpx
@@ -192,7 +192,7 @@ class ApiTaskRunner(CommonRunner):
     POLL_INTERVAL = 0.4
     PROGRESS_INTERVAL = 0.1
 
-    _lora_lookup_cache = {}
+    _lora_lookup_cache: ClassVar[dict[str, str]] = {}
 
     def __init__(self, params: dict[str, Any]):
         super().__init__(params)

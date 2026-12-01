@@ -169,7 +169,7 @@ def test_ask_install_prompt_names_the_packages(monkeypatch):
     deps.ask_install('Masker', [req('rembg[cpu]')])
     assert seen == [
         ("Extension 'Masker' requires missing package(s): rembg[cpu]. "
-        "Install now? [y/N] ")]
+         "Install now? [y/N] ")]
 
 
 def test_ask_install_is_no_without_a_terminal(monkeypatch):

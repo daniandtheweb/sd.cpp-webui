@@ -164,8 +164,8 @@ def describe(ext: Extension, digest: str, changed: bool) -> str:
     lines += [
         '',
         ("  It runs as Python code with all your permissions, with no "
-        "sandbox: it can do more than it declares. Only accept extensions "
-        "you trust."),
+         "sandbox: it can do more than it declares. Only accept extensions "
+         "you trust."),
         '',
     ]
     return '\n'.join(lines)
