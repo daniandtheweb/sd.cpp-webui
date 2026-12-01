@@ -89,7 +89,7 @@ def test_a_click_on_rename_renames_and_says_so(folder):
     value = _value(models_tab.change_model('Checkpoint', _click(
         action='rename', name='a.safetensors', new_name='renamed')))
     assert value['ok'] and 'Renamed to renamed.safetensors' in value['message']
-    assert [m['name'] for m in value['models']][0] == 'renamed.safetensors'
+    assert value['models'][0]['name'] == 'renamed.safetensors'
 
 
 def test_a_click_on_remove_deletes_and_a_bad_one_is_an_error(folder):
