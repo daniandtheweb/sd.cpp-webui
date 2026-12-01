@@ -57,9 +57,9 @@ def _percent(value) -> int:
 
 
 def progress_html(
-    percent: float = 0, step: Optional[int] = None,
-    total: Optional[int] = None, status: str = "", unit: str = "Step",
-    sub: Optional[tuple] = None
+    percent: float = 0, step: int | None = None,
+    total: int | None = None, status: str = "", unit: str = "Step",
+    sub: tuple | None = None
 ) -> str:
     """
     Builds the progress bar markup: '<unit> step/total · percent%' inside
@@ -108,15 +108,15 @@ class ProgressUpdate(dict):
     generation): percent, step, total and status.
     """
     percent: float = 0
-    step: Optional[int] = None
-    total: Optional[int] = None
+    step: int | None = None
+    total: int | None = None
     status: str = ""
 
 
 def progress_update(
-    percent: float = 0, step: Optional[int] = None,
-    total: Optional[int] = None, status: str = "", visible: bool = True,
-    unit: str = "Step", sub: Optional[tuple] = None
+    percent: float = 0, step: int | None = None,
+    total: int | None = None, status: str = "", visible: bool = True,
+    unit: str = "Step", sub: tuple | None = None
 ):
     """Builds an update for the progress bar."""
     update = ProgressUpdate(gr.update(

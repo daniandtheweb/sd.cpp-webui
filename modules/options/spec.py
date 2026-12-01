@@ -80,13 +80,13 @@ class Out:
     relative: make the path(s) relative to the executable.
     gated:    False: output even when the option's group is off.
     """
-    flag: Optional[str] = None
+    flag: str | None = None
     path: None | str | tuple[str, ...] = None
     kind: str = 'value'
     scopes: tuple[str, ...] = ()
     when: tuple[str, ...] = ()
-    omit: Optional[tuple[Any, ...]] = None
-    convert: Optional[str] = None
+    omit: tuple[Any, ...] | None = None
+    convert: str | None = None
     fallback: Any = None
     source: None | str | tuple[str, ...] = None
     relative: bool = False
@@ -114,7 +114,7 @@ class Group:
     name: str
     toggle: str
     requires_key: bool = False
-    marker: Optional[str] = None
+    marker: str | None = None
     off: dict[str, Any] = field(default_factory=dict)
     scopes: tuple[str, ...] = ()
 
@@ -185,14 +185,14 @@ class Option:
     payload: Any = ()
     omit: tuple[Any, ...] = (None, '')
     when: tuple[str, ...] = ()
-    group: Optional[str] = None
+    group: str | None = None
     strip: bool = False
     virtual: bool = False
     source: None | str | tuple[str, ...] = None
     prefix: str = 'in'
-    mapped: Optional[bool] = None
-    path_dir: Optional[str] = None
-    default_key: Optional[str] = None
+    mapped: bool | None = None
+    path_dir: str | None = None
+    default_key: str | None = None
     no_server: str = ''
 
     def __post_init__(self):

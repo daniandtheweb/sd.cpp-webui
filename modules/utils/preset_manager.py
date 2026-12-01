@@ -70,7 +70,7 @@ class PresetManager:
             del self.user_presets[name]
             self.save_presets()
 
-    def get_preset(self, name: str) -> Optional[dict[str, Any]]:
+    def get_preset(self, name: str) -> dict[str, Any] | None:
         """Retrieves a preset, checking defaults first, then user presets."""
         if name in self.default_presets:
             return self.default_presets.get(name)

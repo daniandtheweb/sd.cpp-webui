@@ -26,7 +26,7 @@ SAMPLER_ALIASES = {
 }
 
 
-def parse_number_list(text: Any, cast=float) -> Optional[list]:
+def parse_number_list(text: Any, cast=float) -> list | None:
     """
     Parses "1.0, 0.5, 0" or "[7,8,9]" into a list of numbers.
     Returns None if empty or malformed.
@@ -224,7 +224,7 @@ def _norm_name(name: str) -> str:
     return str(name).strip().lower().replace('-', '').replace('_', '')
 
 
-def _backend_table(table: Any, params_backend: bool) -> Optional[str]:
+def _backend_table(table: Any, params_backend: bool) -> str | None:
     """
     Parses the backend table rows into a valid sd.cpp backend string.
     Example output: "vulkan0,diffusion=vulkan0&vulkan1,vae=cpu"

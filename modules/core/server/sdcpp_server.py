@@ -219,7 +219,7 @@ class ApiTaskRunner(CommonRunner):
         self.url = f"{self.base_url}{self.endpoint}"
 
     @staticmethod
-    def _model_stem(name: Any) -> Optional[str]:
+    def _model_stem(name: Any) -> str | None:
         """The server looks up upscalers by file stem."""
         return stem(name, None)
 
@@ -276,7 +276,7 @@ class ApiTaskRunner(CommonRunner):
         cleaned_text = LORA_TAG_PATTERN.sub(match_handler, text)
         return cleaned_text.strip(), extracted_loras
 
-    def _encoded_image(self, key: str) -> Optional[str]:
+    def _encoded_image(self, key: str) -> str | None:
         """The base64 PNG of an input image setting, None without one."""
         img = image_to_pil(self._get_param(key))
         if img is None:
@@ -416,7 +416,7 @@ class ApiTaskRunner(CommonRunner):
             gallery,
         )
 
-    def _keep_last_step(self, preview_b64: str) -> Optional[str]:
+    def _keep_last_step(self, preview_b64: str) -> str | None:
         """
         Saves the last preview of a stopped job next to where its images
         would go (<name>_stopped.png). Returns its path, None if it can't.
@@ -433,7 +433,7 @@ class ApiTaskRunner(CommonRunner):
             return None
         return path
 
-    def _stopped(self, preview_b64: Optional[str] = None):
+    def _stopped(self, preview_b64: str | None = None):
         """
         Builds the update of a stopped job: keeps the command and the last
         step (saved and shown), if there is one.
@@ -690,7 +690,7 @@ class VideoApiRunner(ApiTaskRunner):
 
     IMAGE_TYPES = ('.png', '.jpg', '.jpeg', '.webp', '.bmp')
 
-    def _control_frames(self) -> Optional[list]:
+    def _control_frames(self) -> list | None:
         """The images of the control video folder, in name order."""
         folder = self._get_param('in_control_video_dir')
         if not folder or not os.path.isdir(str(folder).strip()):
@@ -703,7 +703,7 @@ class VideoApiRunner(ApiTaskRunner):
                     frames.append(encode_image(img.convert('RGB')))
         return frames or None
 
-    def _audio(self) -> Optional[list]:
+    def _audio(self) -> list | None:
         """The speech audio (S2V) of the request, base64 WAV."""
         path = self._get_param('in_s2v_audio')
         if not path or not os.path.isfile(str(path)):

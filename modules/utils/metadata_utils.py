@@ -65,7 +65,7 @@ def save_image_with_metadata(
     image.save(target_path, format="PNG", pnginfo=pnginfo)
 
 
-def parse_png_metadata(img_path: str) -> Optional[str]:
+def parse_png_metadata(img_path: str) -> str | None:
     """Reads the tEXt chunk from a PNG file to get metadata."""
     try:
         with open(img_path, 'rb') as file:
@@ -96,7 +96,7 @@ def parse_png_metadata(img_path: str) -> Optional[str]:
     return None
 
 
-def parse_jpg_metadata(img_path: str) -> Optional[str]:
+def parse_jpg_metadata(img_path: str) -> str | None:
     """Extracts UserComment EXIF data from a JPG file."""
     try:
         with Image.open(img_path) as img:
@@ -114,7 +114,7 @@ def parse_jpg_metadata(img_path: str) -> Optional[str]:
     return "JPG: No EXIF data found."
 
 
-def parse_comfyui_workflow(text_data: str) -> Optional[dict[str, Any]]:
+def parse_comfyui_workflow(text_data: str) -> dict[str, Any] | None:
     """
     Parses a ComfyUI JSON workflow using match-case
     and a data-driven approach.
@@ -170,7 +170,7 @@ SDCPP_SEPARATOR = "SDCPP: "
 SDCPP_SCHEMA = "sdcpp.generation/v1"
 
 
-def find_sdcpp_generation(text_data: str) -> Optional[tuple]:
+def find_sdcpp_generation(text_data: str) -> tuple | None:
     """
     Finds the sd.cpp record in the metadata
     ("<infotext>, SDCPP: <JSON>" or the JSON alone).
@@ -204,7 +204,7 @@ def find_sdcpp_generation(text_data: str) -> Optional[tuple]:
         end = idx
 
 
-def parse_sdcpp_generation(text_data: str) -> Optional[dict[str, Any]]:
+def parse_sdcpp_generation(text_data: str) -> dict[str, Any] | None:
     """
     Parses the sd.cpp record. Unlike the infotext, it uses the raw
     sampler and scheduler names, like the WebUI dropdowns.

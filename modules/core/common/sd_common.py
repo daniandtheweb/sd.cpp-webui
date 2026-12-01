@@ -209,8 +209,8 @@ class CommonRunner():
         np_text = str(self._get_param('in_nprompt', "")).strip()
         return bool(LORA_TAG_PATTERN.search(f"{pp_text} {np_text}"))
 
-    def _context(self, values: Optional[dict[str, Any]] = None,
-                 flags: Optional[dict[str, bool]] = None) -> emit.Context:
+    def _context(self, values: dict[str, Any] | None = None,
+                 flags: dict[str, bool] | None = None) -> emit.Context:
         """
         What the option registry needs to build this run's command:
         the values/conditions the runner computes (output path, ...) go

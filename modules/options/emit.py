@@ -49,8 +49,8 @@ class Context:
     def __init__(self, params: dict[str, Any], kind: str,
                  rel: Callable[[Any], Any] = lambda p: p,
                  cfg: Callable[[str], Any] = lambda key: None,
-                 values: Optional[dict[str, Any]] = None,
-                 flags: Optional[dict[str, bool]] = None):
+                 values: dict[str, Any] | None = None,
+                 flags: dict[str, bool] | None = None):
         self.params = params
         self.kind = kind
         self.rel = rel
@@ -94,7 +94,7 @@ def check(condition: str, ctx: Context) -> bool:
     return bool(ctx.params.get(_key(condition)))
 
 
-def _group(option: Option) -> Optional[Group]:
+def _group(option: Option) -> Group | None:
     return registry.GROUPS[option.group] if option.group else None
 
 
@@ -187,7 +187,7 @@ def cli(ctx: Context) -> list[str]:
     return _command('cli', ctx)
 
 
-def cli_value(name: str, tokens: list[str]) -> Optional[str]:
+def cli_value(name: str, tokens: list[str]) -> str | None:
     """The value of an option in the tokens of a command, None if absent."""
     option = next(o for o in registry.OPTIONS if o.name == name)
     for out in option.cli:
@@ -243,7 +243,7 @@ def _set_group_states(ctx: Context, result: dict[str, Any]):
                 _set(result, path, value)
 
 
-def payload(ctx: Context, base: Optional[dict[str, Any]] = None
+def payload(ctx: Context, base: dict[str, Any] | None = None
             ) -> dict[str, Any]:
     """Sets the registered fields in a request payload (and returns it)."""
     result = base if base is not None else {}

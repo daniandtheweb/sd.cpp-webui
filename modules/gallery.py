@@ -61,9 +61,9 @@ class GalleryManager:
         # Files shown by the last reload, selections refer to these
         self.files: list[str] = []
 
-        self.selected_media_index_on_page: Optional[int] = None
-        self.selected_media_global_index: Optional[int] = None
-        self.current_media_path: Optional[str] = None
+        self.selected_media_index_on_page: int | None = None
+        self.selected_media_global_index: int | None = None
+        self.current_media_path: str | None = None
 
     def _get_current_dir(self) -> str:
         """
@@ -113,8 +113,8 @@ class GalleryManager:
         return (total_items + PAGE_SIZE - 1) // PAGE_SIZE or 1
 
     def reload_gallery(
-        self, page_num: int = 1, ctrl_inp: Optional[int] = None,
-        sort_inp: Optional[str] = None, selected_index: Optional[int] = None
+        self, page_num: int = 1, ctrl_inp: int | None = None,
+        sort_inp: str | None = None, selected_index: int | None = None
     ) -> tuple[gr.update, int]:
         """Reloads the gallery block to a specific page."""
 
