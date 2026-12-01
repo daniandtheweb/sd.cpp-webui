@@ -59,7 +59,7 @@ def _background_worker():
 
         except Exception as e:
             with _state_lock:
-                current_job_state["status"] = f"Error: {str(e)}"
+                current_job_state["status"] = f"Error: {e!s}"
             print(f"Worker Error: {e}")
 
         finally:

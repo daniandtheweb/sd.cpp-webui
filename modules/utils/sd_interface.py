@@ -56,7 +56,7 @@ def exe_name(mode="cli"):
             except Exception as e:
                 failed_candidates.append(
                      f"{executable_path} cannot be executed. " +
-                     f"Exception: {str(e)}"
+                     f"Exception: {e!s}"
                 )
 
     # If any candidates were found but failed execution, warn about them
